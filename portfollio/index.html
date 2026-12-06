@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Rohit Sharma — B.Tech CSE (AI/ML) student building local RAG pipelines, autonomous multi-agent systems, and high-craft full-stack web applications." />
+  <title>Rohit Sharma — AI/ML Engineer &amp; Full-Stack Developer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310150A'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%2384CC16' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%239EE939'%3ERS%3C/text%3E%3C/svg%3E" />
+
+  <!-- Apply saved theme before first paint to prevent flash -->
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("rohit-portfolio-theme");
+        if (saved === "light") {
+          document.documentElement.classList.remove("dark");
+        } else if (saved === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch {}
+    })();
+  </script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Design Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#84CC16',
+            'light-primary': '#416900',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#84CC16',
+            'light-on-primary-container': '#1F3700',
+            'light-secondary': '#466819',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#C6F090',
+            'light-on-secondary-container': '#1F3700',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-background': '#F9FAF7',
+            'light-on-background': '#161914',
+            'light-surface': '#F9FAF7',
+            'light-surface-container-low': '#F3F5F0',
+            'light-surface-container': '#ECEFE8',
+            'light-surface-container-high': '#E4E8DF',
+            'light-on-surface': '#161914',
+            'light-on-surface-variant': '#42463E',
+            'light-outline': '#6F7569',
+            'light-outline-variant': '#C5CBBF',
+            'dark-primary': '#9EE939',
+            'dark-on-primary': '#1F3700',
+            'dark-primary-container': '#84CC16',
+            'dark-on-primary-container': '#102000',
+            'dark-secondary': '#ABD377',
+            'dark-on-secondary': '#1F3700',
+            'dark-secondary-container': '#315201',
+            'dark-on-secondary-container': '#D4FE9D',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-background': '#0B0D0A',
+            'dark-on-background': '#E6E9E2',
+            'dark-surface': '#0B0D0A',
+            'dark-surface-container-low': '#121511',
+            'dark-surface-container': '#171A15',
+            'dark-surface-container-high': '#20241D',
+            'dark-on-surface': '#E6E9E2',
+            'dark-on-surface-variant': '#C2C7BC',
+            'dark-outline': '#8B9184',
+            'dark-outline-variant': '#353B30',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Jost"', 'sans-serif'],
+            'headline': ['"Jost"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary dark:selection:bg-dark-primary dark:selection:text-dark-on-primary">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shadow-lg">Skip to main content</a>
+  <!-- Reading Scroll Progress -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-transparent overflow-hidden pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full bg-light-primary dark:bg-dark-primary transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <div class="relative min-h-screen flex flex-col overflow-x-hidden">
+    <!-- Subtle ambient backdrop for clean crystal glass refraction -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 ambient-grid"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed -top-36 -right-12 z-0 w-[640px] h-[640px] rounded-full bg-light-primary-container/[0.045] dark:bg-dark-primary/[0.028] blur-[150px] ambient-orb"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed top-[42%] -left-48 z-0 w-[520px] h-[520px] rounded-full bg-light-secondary-container/[0.06] dark:bg-dark-secondary/[0.022] blur-[150px] ambient-orb"></div>
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 crystal-chrome border-b border-light-outline-variant/60 dark:border-dark-outline-variant/50">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded">
+          <span class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-lg shadow-sm">RS</span>
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Rohit Sharma</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#home" class="nav-link font-label text-label-lg text-light-primary dark:text-dark-primary transition-colors duration-state-change ease-state-change">Home</a>
+          <a href="#about" class="nav-link font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">About</a>
+          <a href="#projects" class="nav-link font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Projects</a>
+          <a href="#experience" class="nav-link font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Experience</a>
+          <a href="#contact" class="nav-link font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle-btn" type="button" aria-label="Switch to Light Mode" aria-pressed="true" title="Switch to Light Mode" class="crystal-pill inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md transition-transform duration-surface-enter" aria-hidden="true">light_mode</span>
+          </button>
+
+          <a href="#contact" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_20px_-6px_rgba(132,204,22,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span>Hire Me</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-controls="mobile-nav-drawer" aria-expanded="false" aria-label="Toggle navigation menu" class="md:hidden crystal-pill inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden md:hidden border-t border-light-outline-variant/60 dark:border-dark-outline-variant/50 crystal-chrome px-gutter-md py-gutter-md space-y-gutter-xs">
+        <a href="#home" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <span>Home</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">01</span>
+        </a>
+        <a href="#about" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <span>About &amp; Stack</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">02</span>
+        </a>
+        <a href="#projects" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <span>Projects</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">03</span>
+        </a>
+        <a href="#github" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <span>GitHub Activity</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">04</span>
+        </a>
+        <a href="#experience" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <span>Experience &amp; Education</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">05</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <span>Contact</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">06</span>
+        </a>
+        <div class="pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center gap-gutter-sm">
+          <a href="#resume" class="resume-trigger flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span>Open Resume</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="relative z-10 flex-1">
+      <!-- =================================================================== -->
+      <!-- 1. HERO SECTION                                                     -->
+      <!-- =================================================================== -->
+      <section id="home" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin pt-section pb-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <div class="md:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span class="crystal-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-primary dark:text-dark-primary border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">terminal</span>
+              <span>B.Tech CSE (AI/ML) '25 · Open to SWE &amp; AI Roles</span>
+            </span>
+
+            <h1 class="font-display text-display-lg-mobile md:text-[42px] md:leading-[48px] lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Building intelligent systems &amp; thoughtful <span class="text-light-primary dark:text-dark-primary">software.</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+              I'm Rohit Sharma, a Computer Science &amp; Engineering (AI/ML) senior focused on local RAG infrastructure, autonomous multi-agent workflows, and high-craft full-stack web applications.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#projects" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_20px_-6px_rgba(132,204,22,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+                <span>Explore Projects</span>
+              </a>
+
+              <a href="#resume" class="resume-trigger crystal-pill inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+                <span>View Resume</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                <span>github.com/Officialbyrohit</span>
+              </a>
+              <span aria-hidden="true" class="text-light-outline-variant dark:text-dark-outline-variant">·</span>
+              <a href="https://linkedin.com/in/rohit-sharma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+                <span>LinkedIn</span>
+              </a>
+              <span aria-hidden="true" class="text-light-outline-variant dark:text-dark-outline-variant">·</span>
+              <a href="mailto:rohit.ai@dev.io" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">alternate_email</span>
+                <span>rohit.ai@dev.io</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex justify-center md:justify-end">
+            <div class="relative w-full max-w-sm">
+              <!-- Subtle refraction halo behind portrait card -->
+              <div aria-hidden="true" class="pointer-events-none absolute -inset-4 rounded-3xl bg-light-primary-container/[0.04] dark:bg-dark-primary/[0.03] blur-2xl"></div>
+              <div class="crystal-surface glass-interactive relative w-full rounded-xl border p-gutter-md flex flex-col gap-gutter-md">
+                <div class="aspect-square w-full overflow-hidden rounded-lg bg-light-surface-container/60 dark:bg-dark-surface-container/60 relative">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg7FTfubmakcdcl5Jri2dKLAElnXzbCizQKIndKdRTMiH6ACaiLZk5G9-mljiD6-_wAknXyrUWOonm2g4rUOeud5nXfHR7FHpt3vsgePxiHIU5a1jhQPyG3EW9_wRbRrUDELPGaO7turDuCKXdhGR121aTua9EdGUB8IB2RiGFNtRZPk-awRP0ikOfx4ChP7mILbGD1EQZTrS3gZnZjulw5CsYbkT2_r3gnTdpt5El"
+                    alt="Portrait of Rohit Sharma, Computer Science &amp; Engineering (AI/ML) student"
+                    class="w-full h-full object-cover"
+                    onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center gap-2 bg-light-surface-container/70 dark:bg-dark-surface-container/70 text-light-primary dark:text-dark-primary\'><span class=\'font-display text-display-lg font-bold tracking-tight\'>RS</span><span class=\'font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant\'>AI/ML · FULL-STACK</span></div>';"
+                  />
+                  <div class="crystal-pill absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+                    <span>Available · Class of '25</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Rohit Sharma</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">AI/ML &amp; Full-Stack · Bengaluru</span>
+                  </div>
+                  <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" aria-label="Visit Rohit Sharma GitHub profile" class="crystal-pill inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Bar (crystal glass prism strip) -->
+        <div class="mt-section crystal-surface glass-interactive rounded-lg border grid grid-cols-2 md:grid-cols-4">
+          <div class="p-gutter-lg flex flex-col items-center text-center gap-gutter-xs border-b border-r md:border-b-0 border-light-outline-variant/45 dark:border-dark-outline-variant/50">
+            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span class="counter" data-target="8.9" data-decimals="1">8.9</span><span class="text-light-primary dark:text-dark-primary">/10</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cumulative GPA · Top 3%</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col items-center text-center gap-gutter-xs border-b md:border-b-0 md:border-r border-light-outline-variant/45 dark:border-dark-outline-variant/50">
+            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span class="counter" data-target="18">18</span><span class="text-light-primary dark:text-dark-primary">+</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shipped Projects</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col items-center text-center gap-gutter-xs border-r border-light-outline-variant/45 dark:border-dark-outline-variant/50">
+            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span class="counter" data-target="1240">1,240</span><span class="text-light-primary dark:text-dark-primary">+</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">GitHub Contributions</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col items-center text-center gap-gutter-xs">
+            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span class="counter" data-target="2">2</span><span class="text-light-primary dark:text-dark-primary">x</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hackathon Winner</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 2. ABOUT & CORE CAPABILITIES                                        -->
+      <!-- =================================================================== -->
+      <section id="about" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up active">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">About Me</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Bridging theoretical AI with high-throughput engineering.
+            </h2>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              As a final-year B.Tech CSE (AI/ML) student, I focus on turning novel research into low-latency production software—fine-tuning open-weights models, engineering hybrid Qdrant retrieval pipelines, and shipping reactive interfaces with React 19 and FastAPI.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">Python</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">PyTorch</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">TypeScript</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">React 19 &amp; Next.js</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">LangGraph &amp; RAG</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">FastAPI</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">Qdrant &amp; PostgreSQL</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">Docker &amp; vLLM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Capability & Stack Grid -->
+        <div id="skills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="crystal-pill w-11 h-11 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">psychology</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">ML &amp; Generative AI</h3>
+                <div class="w-8 h-px bg-light-outline-variant dark:bg-dark-outline-variant my-gutter-xs"></div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Hybrid RAG architectures, multi-agent LangGraph orchestration, and LoRA/QLoRA model quantization.</p>
+              </div>
+            </div>
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">PyTorch · LangChain · HuggingFace</span>
+          </article>
+
+          <article class="crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="crystal-pill w-11 h-11 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">web</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Full-Stack Web</h3>
+                <div class="w-8 h-px bg-light-outline-variant dark:bg-dark-outline-variant my-gutter-xs"></div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Accessible, type-safe reactive interfaces with real-time WebSocket streams and async APIs.</p>
+              </div>
+            </div>
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">React 19 · Next.js 14 · FastAPI</span>
+          </article>
+
+          <article class="crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="crystal-pill w-11 h-11 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">code_blocks</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Languages &amp; Data</h3>
+                <div class="w-8 h-px bg-light-outline-variant dark:bg-dark-outline-variant my-gutter-xs"></div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Production Python and strict TypeScript paired with high-throughput PostgreSQL, Redis, and Qdrant.</p>
+              </div>
+            </div>
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Python · TS · C++ · SQL</span>
+          </article>
+
+          <article class="crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="crystal-pill w-11 h-11 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">cloud_done</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Cloud &amp; MLOps</h3>
+                <div class="w-8 h-px bg-light-outline-variant dark:bg-dark-outline-variant my-gutter-xs"></div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Containerized vLLM serving, FP8 inference acceleration, CI/CD pipelines, and experiment tracking.</p>
+              </div>
+            </div>
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Docker · vLLM · AWS · W&amp;B</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. SELECTED PROJECTS SECTION                                        -->
+      <!-- =================================================================== -->
+      <section id="projects" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Selected Work</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Engineering Projects</h2>
+          </div>
+
+          <!-- Filter Chips -->
+          <div id="project-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" aria-pressed="true" class="project-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary dark:border-dark-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span>All Projects (4)</span>
+            </button>
+            <button type="button" data-filter="aiml" aria-pressed="false" class="project-filter-btn crystal-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary">
+              <span>AI / ML (2)</span>
+            </button>
+            <button type="button" data-filter="web" aria-pressed="false" class="project-filter-btn crystal-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary">
+              <span>Full-Stack (2)</span>
+            </button>
+            <button type="button" data-filter="automation" aria-pressed="false" class="project-filter-btn crystal-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary">
+              <span>Automation (2)</span>
+            </button>
+            <button type="button" data-filter="crypto" aria-pressed="false" class="project-filter-btn crystal-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary">
+              <span>Crypto (1)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Project 1: NeuroRAG -->
+          <article data-category="aiml" class="project-card crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+            <div class="flex flex-col gap-gutter-md">
+              <button type="button" data-project="neurorag" aria-label="Open interactive NeuroRAG architecture demo" class="demo-trigger group relative aspect-video w-full overflow-hidden rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-dark-surface shadow-inner text-left cursor-pointer">
+                <svg viewBox="0 0 640 360" class="w-full h-full transition-transform duration-surface-enter group-hover:scale-[1.02]" role="img" aria-label="NeuroRAG hybrid vector retrieval pipeline architecture preview">
+                  <rect width="640" height="360" fill="#0D100C" />
+                  <defs>
+                    <pattern id="grid-nr" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#353B30" stroke-width="0.6" stroke-opacity="0.45" />
+                    </pattern>
+                    <radialGradient id="glow-nr" cx="70%" cy="35%" r="55%">
+                      <stop offset="0%" stop-color="#9EE939" stop-opacity="0.16" />
+                      <stop offset="100%" stop-color="#0D100C" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#grid-nr)" />
+                  <rect width="640" height="360" fill="url(#glow-nr)" />
+                  <rect x="28" y="24" width="584" height="36" rx="8" fill="#141812" stroke="#353B30" />
+                  <circle cx="48" cy="42" r="5" fill="#9EE939" />
+                  <text x="64" y="46" fill="#E6E9E2" font-family="Spline Sans Mono, monospace" font-size="12">NEURORAG // QDRANT HYBRID PIPELINE</text>
+                  <text x="518" y="46" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="12">p95: 45ms</text>
+                  <g stroke="#84CC16" stroke-opacity="0.45" stroke-width="1.2">
+                    <line x1="120" y1="150" x2="230" y2="120" />
+                    <line x1="120" y1="150" x2="230" y2="205" />
+                    <line x1="230" y1="120" x2="360" y2="165" />
+                    <line x1="230" y1="205" x2="360" y2="165" />
+                    <line x1="360" y1="165" x2="500" y2="165" />
+                  </g>
+                  <rect x="50" y="122" width="110" height="56" rx="8" fill="#181C15" stroke="#353B30" />
+                  <text x="105" y="146" text-anchor="middle" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="11">DOCS</text>
+                  <text x="105" y="164" text-anchor="middle" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="12" font-weight="600">250K+ Chunks</text>
+
+                  <rect x="195" y="88" width="115" height="54" rx="8" fill="#181C15" stroke="#84CC16" />
+                  <text x="252" y="111" text-anchor="middle" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="11">DENSE + BM25</text>
+                  <text x="252" y="129" text-anchor="middle" fill="#E6E9E2" font-family="Spline Sans Mono, monospace" font-size="12">Qdrant Index</text>
+
+                  <rect x="195" y="182" width="115" height="54" rx="8" fill="#181C15" stroke="#353B30" />
+                  <text x="252" y="205" text-anchor="middle" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="11">RERANKER</text>
+                  <text x="252" y="223" text-anchor="middle" fill="#ABD377" font-family="Spline Sans Mono, monospace" font-size="12">Cross-Encoder</text>
+
+                  <rect x="345" y="135" width="115" height="60" rx="8" fill="#2A4207" stroke="#9EE939" />
+                  <text x="402" y="160" text-anchor="middle" fill="#D4FE9D" font-family="Spline Sans Mono, monospace" font-size="11">LLAMA-3 8B</text>
+                  <text x="402" y="179" text-anchor="middle" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="12" font-weight="600">94.8% Prec</text>
+
+                  <rect x="490" y="135" width="102" height="60" rx="8" fill="#181C15" stroke="#84CC16" />
+                  <text x="541" y="160" text-anchor="middle" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="11">CITATION</text>
+                  <text x="541" y="179" text-anchor="middle" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="12">Verified</text>
+
+                  <rect x="28" y="276" width="584" height="56" rx="8" fill="#141812" stroke="#353B30" />
+                  <rect x="48" y="294" width="380" height="8" rx="4" fill="#20241D" />
+                  <rect x="48" y="294" width="356" height="8" rx="4" fill="#84CC16" />
+                  <text x="48" y="319" fill="#8B9184" font-family="Spline Sans Mono, monospace" font-size="11">FAITHFULNESS 0.971 · ZERO-EGRESS LOCAL RUNTIME</text>
+                </svg>
+                <span class="crystal-pill pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-dark-outline-variant/80 text-dark-on-surface font-label text-label-sm opacity-85 group-hover:opacity-100 group-hover:border-dark-primary transition-all">
+                  <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">play_circle</span>
+                  <span>Interactive Trace</span>
+                </span>
+              </button>
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">PyTorch · FastAPI · Qdrant · React</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">NeuroRAG: Local Enterprise Knowledge Engine</h3>
+                </div>
+                <span class="shrink-0 font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">v2.1</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Hybrid vector retrieval engine with semantic reranking, automated citation verification graphs, and isolated local inference for high-compliance enterprise repositories.
+              </p>
+              <div class="crystal-well grid grid-cols-3 gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-center">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Latency</span>
+                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">~45ms</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Precision</span>
+                  <span class="font-mono text-label-lg text-light-primary dark:text-dark-primary tabular-nums">94.8%</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Indexed</span>
+                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">250K+</span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+              <a href="#demo-neurorag" data-project="neurorag" class="demo-trigger inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:opacity-80 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+                <span>Live Demo</span>
+              </a>
+              <a href="https://github.com/Officialbyrohit/neurorag" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span>Inspect Source</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 2: AgenticCode -->
+          <article data-category="aiml automation" class="project-card crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+            <div class="flex flex-col gap-gutter-md">
+              <button type="button" data-project="agentic" aria-label="Open interactive AgenticCode architecture demo" class="demo-trigger group relative aspect-video w-full overflow-hidden rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-dark-surface shadow-inner text-left cursor-pointer">
+                <svg viewBox="0 0 640 360" class="w-full h-full transition-transform duration-surface-enter group-hover:scale-[1.02]" role="img" aria-label="AgenticCode LangGraph multi-agent workflow preview">
+                  <rect width="640" height="360" fill="#0D100C" />
+                  <defs>
+                    <pattern id="grid-ac" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#353B30" stroke-width="0.6" stroke-opacity="0.45" />
+                    </pattern>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#grid-ac)" />
+                  <rect x="28" y="24" width="584" height="36" rx="8" fill="#141812" stroke="#353B30" />
+                  <circle cx="48" cy="42" r="5" fill="#9EE939" />
+                  <text x="64" y="46" fill="#E6E9E2" font-family="Spline Sans Mono, monospace" font-size="12">AGENTICCODE // LANGGRAPH STATE MACHINE</text>
+                  <text x="506" y="46" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="12">98.2% PASS</text>
+                  <path d="M 162 145 L 200 145 M 316 145 L 354 145 M 470 145 L 508 145" stroke="#9EE939" stroke-width="2" />
+                  <rect x="46" y="110" width="116" height="70" rx="10" fill="#181C15" stroke="#84CC16" />
+                  <text x="104" y="138" text-anchor="middle" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="11">01. PLANNER</text>
+                  <text x="104" y="158" text-anchor="middle" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="11">AST + Diff</text>
+
+                  <rect x="200" y="110" width="116" height="70" rx="10" fill="#181C15" stroke="#84CC16" />
+                  <text x="258" y="138" text-anchor="middle" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="11">02. TEST-GEN</text>
+                  <text x="258" y="158" text-anchor="middle" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="11">Pytest/Vitest</text>
+
+                  <rect x="354" y="110" width="116" height="70" rx="10" fill="#181C15" stroke="#ABD377" />
+                  <text x="412" y="138" text-anchor="middle" fill="#ABD377" font-family="Spline Sans Mono, monospace" font-size="11">03. SANDBOX</text>
+                  <text x="412" y="158" text-anchor="middle" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="11">Docker Scan</text>
+
+                  <rect x="508" y="110" width="88" height="70" rx="10" fill="#2A4207" stroke="#9EE939" />
+                  <text x="552" y="138" text-anchor="middle" fill="#D4FE9D" font-family="Spline Sans Mono, monospace" font-size="11">04. PR</text>
+                  <text x="552" y="158" text-anchor="middle" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="11">Verified</text>
+
+                  <rect x="28" y="216" width="584" height="116" rx="8" fill="#141812" stroke="#353B30" />
+                  <text x="46" y="244" fill="#8B9184" font-family="Spline Sans Mono, monospace" font-size="12">$ autodev audit --pr 418 --sandbox docker</text>
+                  <text x="46" y="268" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="12">&gt; Generated 7 regression tests (1.4s execution)</text>
+                  <text x="46" y="292" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="12">&gt; Patched unhandled token refresh edge case [OK]</text>
+                  <text x="46" y="316" fill="#ABD377" font-family="Spline Sans Mono, monospace" font-size="12">STATUS: 4/4 COOPERATIVE AGENTS CONVERGED</text>
+                </svg>
+                <span class="crystal-pill pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-dark-outline-variant/80 text-dark-on-surface font-label text-label-sm opacity-85 group-hover:opacity-100 group-hover:border-dark-primary transition-all">
+                  <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">play_circle</span>
+                  <span>Interactive Trace</span>
+                </span>
+              </button>
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Python · LangGraph · Claude 3.5 · Docker</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">AgenticCode: Multi-Agent Dev Assistant</h3>
+                </div>
+                <span class="shrink-0 font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">v1.4</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Cooperative multi-agent pipeline executing automated unit test generation, security linting, semantic dependency patching, and structured PR verification in Docker sandboxes.
+              </p>
+              <div class="crystal-well grid grid-cols-3 gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-center">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nodes</span>
+                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">4 Agents</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pass Rate</span>
+                  <span class="font-mono text-label-lg text-light-primary dark:text-dark-primary tabular-nums">98.2%</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Runtime</span>
+                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface">Docker</span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+              <a href="#demo-agentic" data-project="agentic" class="demo-trigger inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:opacity-80 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+                <span>Live Demo</span>
+              </a>
+              <a href="https://github.com/Officialbyrohit/agenticcode" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span>Inspect Source</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 3: Chronos DEX -->
+          <article data-category="web crypto" class="project-card crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+            <div class="flex flex-col gap-gutter-md">
+              <button type="button" data-project="chronos" aria-label="Open interactive Chronos DEX architecture demo" class="demo-trigger group relative aspect-video w-full overflow-hidden rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-dark-surface shadow-inner text-left cursor-pointer">
+                <svg viewBox="0 0 640 360" class="w-full h-full transition-transform duration-surface-enter group-hover:scale-[1.02]" role="img" aria-label="Chronos DEX liquidity depth and sentiment telemetry preview">
+                  <rect width="640" height="360" fill="#0D100C" />
+                  <defs>
+                    <pattern id="grid-ch" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#353B30" stroke-width="0.6" stroke-opacity="0.45" />
+                    </pattern>
+                    <linearGradient id="area-ch" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#9EE939" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#9EE939" stop-opacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#grid-ch)" />
+                  <rect x="28" y="24" width="584" height="36" rx="8" fill="#141812" stroke="#353B30" />
+                  <circle cx="48" cy="42" r="5" fill="#9EE939" />
+                  <text x="64" y="46" fill="#E6E9E2" font-family="Spline Sans Mono, monospace" font-size="12">CHRONOS DEX // ETH-USDC ORDERBOOK STREAM</text>
+                  <text x="512" y="46" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="12">&lt;180ms</text>
+                  <path d="M 40 270 L 110 250 L 180 232 L 245 205 L 305 150 L 350 168 L 410 120 L 490 96 L 600 84 L 600 280 L 40 280 Z" fill="url(#area-ch)" />
+                  <path d="M 40 270 L 110 250 L 180 232 L 245 205 L 305 150 L 350 168 L 410 120 L 490 96 L 600 84" fill="none" stroke="#9EE939" stroke-width="3" />
+                  <circle cx="410" cy="120" r="6" fill="#9EE939" />
+                  <rect x="330" y="76" width="160" height="30" rx="6" fill="#181C15" stroke="#84CC16" />
+                  <text x="410" y="95" text-anchor="middle" fill="#D4FE9D" font-family="Spline Sans Mono, monospace" font-size="11">SIGNAL +0.68 BULL</text>
+                  <rect x="28" y="286" width="184" height="46" rx="8" fill="#141812" stroke="#353B30" />
+                  <text x="44" y="305" fill="#8B9184" font-family="Spline Sans Mono, monospace" font-size="10">TRACKED VOLUME</text>
+                  <text x="44" y="323" fill="#E6E9E2" font-family="Spline Sans Mono, monospace" font-size="14" font-weight="600">$4.2M ON-CHAIN</text>
+                  <rect x="228" y="286" width="184" height="46" rx="8" fill="#141812" stroke="#353B30" />
+                  <text x="244" y="305" fill="#8B9184" font-family="Spline Sans Mono, monospace" font-size="10">SLIPPAGE BOUND</text>
+                  <text x="244" y="323" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="14" font-weight="600">0.15% MAX CAP</text>
+                  <rect x="428" y="286" width="184" height="46" rx="8" fill="#141812" stroke="#353B30" />
+                  <text x="444" y="305" fill="#8B9184" font-family="Spline Sans Mono, monospace" font-size="10">SENTIMENT FEEDS</text>
+                  <text x="444" y="323" fill="#ABD377" font-family="Spline Sans Mono, monospace" font-size="14" font-weight="600">REDDIT + X LIVE</text>
+                </svg>
+                <span class="crystal-pill pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-dark-outline-variant/80 text-dark-on-surface font-label text-label-sm opacity-85 group-hover:opacity-100 group-hover:border-dark-primary transition-all">
+                  <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">play_circle</span>
+                  <span>Interactive Trace</span>
+                </span>
+              </button>
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Next.js 14 · TypeScript · Python · WebSockets</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Chronos: Decentralized Algorithmic DEX</h3>
+                </div>
+                <span class="shrink-0 font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">v3.0</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Sub-second latency crypto portfolio and liquidity monitor with social sentiment-weighted automated execution triggers built over on-chain WebSocket listeners.
+              </p>
+              <div class="crystal-well grid grid-cols-3 gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-center">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Order Tick</span>
+                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">&lt;180ms</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Volume</span>
+                  <span class="font-mono text-label-lg text-light-primary dark:text-dark-primary tabular-nums">$4.2M</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Feeds</span>
+                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface">X + Reddit</span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+              <a href="#demo-chronos" data-project="chronos" class="demo-trigger inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:opacity-80 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+                <span>Live Demo</span>
+              </a>
+              <a href="https://github.com/Officialbyrohit/chronos-dex" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span>Inspect Source</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 4: OmniCanvas -->
+          <article data-category="web automation" class="project-card crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+            <div class="flex flex-col gap-gutter-md">
+              <button type="button" data-project="omnicanvas" aria-label="Open interactive OmniCanvas architecture demo" class="demo-trigger group relative aspect-video w-full overflow-hidden rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-dark-surface shadow-inner text-left cursor-pointer">
+                <svg viewBox="0 0 640 360" class="w-full h-full transition-transform duration-surface-enter group-hover:scale-[1.02]" role="img" aria-label="OmniCanvas wireframe to Tailwind React AST compiler preview">
+                  <rect width="640" height="360" fill="#0D100C" />
+                  <defs>
+                    <pattern id="grid-oc" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#353B30" stroke-width="0.6" stroke-opacity="0.45" />
+                    </pattern>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#grid-oc)" />
+                  <rect x="28" y="24" width="584" height="36" rx="8" fill="#141812" stroke="#353B30" />
+                  <circle cx="48" cy="42" r="5" fill="#9EE939" />
+                  <text x="64" y="46" fill="#E6E9E2" font-family="Spline Sans Mono, monospace" font-size="12">OMNICANVAS // SKETCH-TO-JSX COMPILER</text>
+                  <text x="518" y="46" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="12">60 FPS</text>
+                  <rect x="28" y="76" width="276" height="256" rx="10" fill="#141812" stroke="#353B30" />
+                  <text x="46" y="100" fill="#8B9184" font-family="Spline Sans Mono, monospace" font-size="11">CANVAS WIREFRAME</text>
+                  <rect x="46" y="116" width="240" height="34" rx="6" fill="none" stroke="#84CC16" stroke-dasharray="5 4" stroke-width="1.5" />
+                  <rect x="46" y="164" width="112" height="90" rx="6" fill="none" stroke="#9EE939" stroke-dasharray="5 4" stroke-width="1.5" />
+                  <rect x="174" y="164" width="112" height="90" rx="6" fill="none" stroke="#9EE939" stroke-dasharray="5 4" stroke-width="1.5" />
+                  <rect x="46" y="268" width="240" height="44" rx="6" fill="#181C15" stroke="#353B30" />
+                  <text x="166" y="295" text-anchor="middle" fill="#ABD377" font-family="Spline Sans Mono, monospace" font-size="11">VECTOR AST SYNC (22ms)</text>
+                  <circle cx="320" cy="204" r="18" fill="#2A4207" stroke="#9EE939" />
+                  <text x="320" y="209" text-anchor="middle" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="14" font-weight="700">-&gt;</text>
+                  <rect x="336" y="76" width="276" height="256" rx="10" fill="#141812" stroke="#84CC16" />
+                  <text x="354" y="100" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="11">TAILWIND + REACT 19</text>
+                  <text x="354" y="132" fill="#E6E9E2" font-family="Spline Sans Mono, monospace" font-size="12">&lt;header className=&quot;h-16&quot; /&gt;</text>
+                  <text x="354" y="158" fill="#ABD377" font-family="Spline Sans Mono, monospace" font-size="12">&lt;section className=&quot;grid</text>
+                  <text x="370" y="182" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="12">grid-cols-2 gap-6&quot;&gt;</text>
+                  <text x="370" y="208" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="12">&lt;Card variant=&quot;glass&quot; /&gt;</text>
+                  <text x="370" y="234" fill="#C2C7BC" font-family="Spline Sans Mono, monospace" font-size="12">&lt;Card variant=&quot;glass&quot; /&gt;</text>
+                  <text x="354" y="260" fill="#ABD377" font-family="Spline Sans Mono, monospace" font-size="12">&lt;/section&gt;</text>
+                  <text x="354" y="302" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="11">ACCURACY 96.4% · HOT RELOAD</text>
+                </svg>
+                <span class="crystal-pill pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-dark-outline-variant/80 text-dark-on-surface font-label text-label-sm opacity-85 group-hover:opacity-100 group-hover:border-dark-primary transition-all">
+                  <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">play_circle</span>
+                  <span>Interactive Trace</span>
+                </span>
+              </button>
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">React 19 · WebSockets · Canvas API · Tailwind</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">OmniCanvas: AI Interface Wireframer</h3>
+                </div>
+                <span class="shrink-0 font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">v0.8</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Real-time browser canvas streaming freehand UI sketches into clean Tailwind CSS markup and functional React 19 components with instant sandboxed hot-reload.
+              </p>
+              <div class="crystal-well grid grid-cols-3 gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-center">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Render</span>
+                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">60 FPS</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Accuracy</span>
+                  <span class="font-mono text-label-lg text-light-primary dark:text-dark-primary tabular-nums">96.4%</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sync</span>
+                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">22ms</span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+              <a href="#demo-omnicanvas" data-project="omnicanvas" class="demo-trigger inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:opacity-80 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+                <span>Live Demo</span>
+              </a>
+              <a href="https://github.com/Officialbyrohit/omnicanvas" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span>Inspect Source</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. OPEN SOURCE & GITHUB ACTIVITY                                    -->
+      <!-- =================================================================== -->
+      <section id="github" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Open Source</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">GitHub Telemetry</h2>
+          </div>
+
+          <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="crystal-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary self-start md:self-auto">
+            <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            <span>@Officialbyrohit</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+
+        <div class="crystal-surface rounded-lg border p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="crystal-well glass-interactive p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <a href="https://github.com/Officialbyrohit/neurorag" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">bookmark</span>
+                    <span>neurorag-core</span>
+                  </a>
+                  <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface-variant dark:text-dark-on-surface-variant">Public</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Lightweight vector similarity engine with adaptive quantization and custom CUDA kernels.
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>Python</span>
+                <span>284★</span>
+                <span>48 forks</span>
+              </div>
+            </div>
+
+            <div class="crystal-well glass-interactive p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <a href="https://github.com/Officialbyrohit/agenticcode" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">bookmark</span>
+                    <span>langgraph-autodev</span>
+                  </a>
+                  <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface-variant dark:text-dark-on-surface-variant">Public</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Multi-agent test and refactoring engine orchestrator powered by Claude 3.5 Sonnet.
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container"></span>TypeScript</span>
+                <span>136★</span>
+                <span>29 forks</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span>Language Breakdown across 34 Public Repositories</span>
+              <span class="font-mono">420+ Total Stars</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/80">
+              <div class="bg-light-primary dark:bg-dark-primary" style="width: 58%;" title="Python: 58%"></div>
+              <div class="bg-light-primary-container dark:bg-dark-primary-container" style="width: 24%;" title="TypeScript: 24%"></div>
+              <div class="bg-light-secondary dark:bg-dark-secondary" style="width: 11%;" title="C++: 11%"></div>
+              <div class="bg-light-outline dark:bg-dark-outline" style="width: 7%;" title="Other: 7%"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-1">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>Python 58%</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container"></span>TypeScript 24%</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary"></span>C++ 11%</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline"></span>Other 7%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 relative">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm font-label text-label-sm">
+              <span id="github-contrib-total" class="font-mono text-light-on-surface dark:text-dark-on-surface">1,240 contributions in 2024</span>
+              <div class="flex items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span>Less</span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-light-secondary-container dark:bg-dark-primary/25"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-light-primary-container/70 dark:bg-dark-primary/50"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-light-primary-container dark:bg-dark-primary-container"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+                <span>More</span>
+              </div>
+            </div>
+            <div id="heatmap-tooltip" class="crystal-pill pointer-events-none fixed px-2.5 py-1 rounded border border-light-primary dark:border-dark-primary text-label-sm font-mono text-light-on-surface dark:text-dark-on-surface shadow-lg hidden z-50"></div>
+            <div class="overflow-x-auto pb-1">
+              <svg id="contribution-svg" aria-label="52-week GitHub contribution activity heatmap" class="w-full min-w-[740px] h-28 text-light-on-surface-variant dark:text-dark-on-surface-variant select-none" fill="none" role="img" viewBox="0 0 780 112" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 5. EXPERIENCE, EDUCATION & ACHIEVEMENTS                             -->
+      <!-- =================================================================== -->
+      <section id="experience" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Background</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Experience &amp; Education
+            </h2>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Hands-on industry engineering across LLM inference optimization, real-time distributed web systems, and rigorous academic foundations in AI and algorithms.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md mb-gutter-xl">
+          <article class="crystal-surface glass-interactive p-gutter-lg rounded-lg border flex flex-col gap-gutter-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">AI/ML Engineering Intern</h3>
+                <span class="font-label text-label-sm px-gutter-md py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">TensorScale Labs</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">2024 — Present</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Engineered automated evaluation benchmarks for fine-tuned LLMs across domain-specific corpora. Reduced inference latency by <strong class="text-light-on-surface dark:text-dark-on-surface">34%</strong> by deploying optimized vLLM containers, speculative decoding, and FP8 quantization routines across AWS EC2 multi-GPU clusters.
+            </p>
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">vLLM</span>
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">Triton</span>
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">Speculative Decoding</span>
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">AWS EC2</span>
+            </div>
+          </article>
+
+          <article class="crystal-surface glass-interactive p-gutter-lg rounded-lg border flex flex-col gap-gutter-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Full-Stack Developer Fellow</h3>
+                <span class="crystal-pill font-label text-label-sm px-gutter-md py-0.5 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60">OpenDev Initiative</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2023 — 2024</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Led end-to-end development of community telemetry dashboards and distributed caching mechanisms. Integrated real-time WebSockets with Redis cluster nodes, sustaining high throughput with zero dropped telemetry frames.
+            </p>
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">Next.js</span>
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">Node.js</span>
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">Redis Pub/Sub</span>
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">Docker</span>
+            </div>
+          </article>
+
+          <article id="education" class="crystal-surface glass-interactive p-gutter-lg rounded-lg border flex flex-col gap-gutter-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">B.Tech in Computer Science &amp; Engineering (AI/ML)</h3>
+                <span class="font-mono text-label-sm px-gutter-md py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">CGPA: 8.9 / 10.0</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2021 — 2025</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Apex Institute of Technology. Coursework in Deep Learning, Computer Vision, Algorithmic Analysis, Distributed Systems, and Linear Algebra for ML. Recipient of the Dean's Merit Scholarship.
+            </p>
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">Dean's List (Top 3%)</span>
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">AI Lab Lead</span>
+              <span class="crystal-pill font-mono text-label-sm px-gutter-sm py-0.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60">Teaching Assistant (DSA)</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Certifications & Hackathons 2-Col Grid -->
+        <div id="certifications" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <div class="crystal-surface p-gutter-lg rounded-lg border flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="crystal-pill w-10 h-10 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">verified_user</span>
+                </span>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Specialized Certifications</h3>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="crystal-well p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Deep Learning Specialization</h4>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">DeepLearning.AI · Andrew Ng</p>
+                    <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">CNNs, RNNs, Attention Mechanisms, Hyperparameter Tuning</p>
+                  </div>
+                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-0.5 rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-primary dark:text-dark-primary">2024</span>
+                </div>
+
+                <div class="crystal-well p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">AWS Certified Machine Learning — Specialty</h4>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Amazon Web Services (AWS)</p>
+                    <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">SageMaker Pipelines, Model Serving, MLOps Architecture</p>
+                  </div>
+                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-0.5 rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-primary dark:text-dark-primary">2024</span>
+                </div>
+
+                <div class="crystal-well p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Natural Language Processing Specialization</h4>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Coursera · DeepLearning.AI</p>
+                    <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Transformers, BERT, Seq2Seq Models, Sentiment Analysis</p>
+                  </div>
+                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-0.5 rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface-variant dark:text-dark-on-surface-variant">2023</span>
+                </div>
+              </div>
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">5 additional badges verified on Credly</span>
+          </div>
+
+          <div class="crystal-surface p-gutter-lg rounded-lg border flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="crystal-pill w-10 h-10 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">trophy</span>
+                </span>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Competitive Hackathons</h3>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="crystal-well p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">HackAI Global 2024</h4>
+                      <span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">1st Place</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Built a real-time multimodal audio assistant with sub-200ms streaming responses against 320+ international squads.</p>
+                  </div>
+                  <span class="shrink-0 font-mono text-label-sm text-light-primary dark:text-dark-primary">2024</span>
+                </div>
+
+                <div class="crystal-well p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Smart India Hackathon</h4>
+                      <span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Top 5 Finalist</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Edge crop disease classification pipeline with lightweight MobileNetv3, selected from 25,000+ teams.</p>
+                  </div>
+                  <span class="shrink-0 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2023</span>
+                </div>
+
+                <div class="crystal-well p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Web3 Horizon Hackathon</h4>
+                      <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface">Best UX Award</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Accessible decentralized wallet monitor with real-time visual telemetry graphs across 80+ submissions.</p>
+                  </div>
+                  <span class="shrink-0 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2023</span>
+                </div>
+              </div>
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active mentor &amp; technical reviewer</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 6. CONTACT SECTION                                                  -->
+      <!-- =================================================================== -->
+      <section id="contact" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Get In Touch</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                Let's build something extraordinary together.
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Currently open to <strong class="text-light-on-surface dark:text-dark-on-surface">AI/ML &amp; SWE internships</strong>, early-stage engineering contracts, and technical collaborations.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="crystal-surface glass-interactive p-gutter-md rounded-lg border flex items-center justify-between gap-gutter-sm">
+                <a href="mailto:rohit.ai@dev.io" class="flex items-center gap-gutter-sm min-w-0 flex-1">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">alternate_email</span>
+                  <div class="truncate">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Direct Email</span>
+                    <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">rohit.ai@dev.io</span>
+                  </div>
+                </a>
+                <button id="copy-email-btn" type="button" class="crystal-pill shrink-0 inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+                  <span id="copy-email-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                  <span id="copy-email-label">Copy</span>
+                </button>
+              </div>
+
+              <div class="crystal-surface glass-interactive p-gutter-md rounded-lg border flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">forum</span>
+                  <div>
+                    <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Discord · Telegram</span>
+                    <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">@rohit_builds</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Fast Reply</span>
+              </div>
+
+              <div class="crystal-surface glass-interactive p-gutter-md rounded-lg border flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-headline-md" aria-hidden="true">location_on</span>
+                  <div>
+                    <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Location</span>
+                    <span class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Bengaluru / New Delhi, India</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hidden sm:inline">UTC +5:30</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 crystal-surface p-gutter-lg sm:p-gutter-xl rounded-xl border">
+            <form id="portfolio-contact-form" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-name" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase tracking-wider">Your Name</label>
+                  <input id="contact-name" name="name" type="text" required placeholder="e.g. Alex Turing" class="crystal-well w-full px-gutter-md py-2.5 rounded text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors" />
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-email" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase tracking-wider">Email Address</label>
+                  <input id="contact-email" name="email" type="email" required placeholder="alex@company.com" class="crystal-well w-full px-gutter-md py-2.5 rounded text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors" />
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-scope" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase tracking-wider">Subject / Project Scope</label>
+                <select id="contact-scope" name="scope" class="crystal-well w-full px-gutter-md py-2.5 rounded text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors">
+                  <option value="internship">SWE / AI-ML Internship Opportunity</option>
+                  <option value="freelance">AI/ML Engineering Project</option>
+                  <option value="collaboration">Research &amp; Open Source Collaboration</option>
+                  <option value="chat">Technical Discussion / Coffee Chat</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-message" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase tracking-wider">Message</label>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="Tell me about what you are building, team requirements, or project details..." class="crystal-well w-full px-gutter-md py-2.5 rounded text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors resize-none"></textarea>
+              </div>
+
+              <div class="pt-gutter-xs">
+                <button id="contact-submit-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change hover:brightness-105 active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_20px_-6px_rgba(132,204,22,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                  <span id="submit-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  <span id="submit-text">Send Message</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="contact-success-alert" role="status" aria-live="polite" class="hidden mt-gutter-md p-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary dark:border-dark-primary flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                <span id="contact-success-text" class="font-body text-body-md">Message dispatched! Rohit will reply within 24 hours.</span>
+              </div>
+              <button id="dismiss-alert-btn" type="button" aria-label="Dismiss notification" class="px-2 py-1 rounded hover:opacity-75 font-label text-label-lg">✕</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER                                                              -->
+    <!-- =================================================================== -->
+    <footer class="relative z-10 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/50 crystal-chrome">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm text-center md:text-left">
+          <span class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-lg">RS</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Rohit Sharma</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2025 · B.Tech CSE (AI/ML)</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">GitHub</a>
+          <a href="https://linkedin.com/in/rohit-sharma" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">LinkedIn</a>
+          <a href="mailto:rohit.ai@dev.io" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Email</a>
+        </div>
+
+        <a href="#home" aria-label="Back to top" class="crystal-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">north</span>
+          <span>Back to top</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Frosted Scroll-to-Top Control -->
+  <a id="floating-scroll-top" href="#home" aria-label="Scroll back to top" class="crystal-pill fixed bottom-5 right-5 z-30 inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary opacity-0 pointer-events-none translate-y-2 transition-all duration-surface-enter">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north</span>
+  </a>
+
+  <!-- ========================================================================= -->
+  <!-- PROJECT LIVE DEMO MODAL                                                   -->
+  <!-- ========================================================================= -->
+  <div id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md sm:p-gutter-lg">
+    <div id="demo-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-md"></div>
+    <div class="relative z-10 w-full max-w-2xl rounded-xl crystal-modal border border-light-outline-variant/70 dark:border-dark-outline-variant/70 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-between gap-gutter-md">
+        <div>
+          <span id="demo-modal-badge" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase"></span>
+          <h3 id="demo-modal-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"></h3>
+        </div>
+        <button id="demo-modal-close" type="button" aria-label="Close modal" class="crystal-pill w-9 h-9 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
+        <p id="demo-modal-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+
+        <div id="demo-modal-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm"></div>
+
+        <div>
+          <h4 class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider mb-gutter-xs">System Architecture Stages</h4>
+          <ul id="demo-modal-pipeline" class="space-y-gutter-xs"></ul>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-gutter-xs">
+            <h4 class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Interactive Trace Sandbox</h4>
+            <button id="demo-modal-run" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span>Simulate Trace</span>
+            </button>
+          </div>
+          <div id="demo-modal-preview" class="p-gutter-md rounded bg-dark-surface/90 text-dark-on-surface border border-dark-outline-variant font-mono text-label-sm"></div>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-between">
+        <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Local Simulation Preview</span>
+        <a id="demo-modal-github" href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+          <span>View Repository</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- RESUME PREVIEW & PRINT/EXPORT MODAL                                       -->
+  <!-- ========================================================================= -->
+  <div id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-heading" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md sm:p-gutter-lg">
+    <div id="resume-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-md"></div>
+    <div class="relative z-10 w-full max-w-3xl rounded-xl crystal-modal border border-light-outline-variant/70 dark:border-dark-outline-variant/70 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="no-print px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">description</span>
+          <h3 id="resume-modal-heading" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Rohit_Sharma_CV.pdf</h3>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="resume-print-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+            <span>Print / Save PDF</span>
+          </button>
+          <button id="resume-download-btn" type="button" class="crystal-pill inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span>Download HTML</span>
+          </button>
+          <button id="resume-modal-close" type="button" aria-label="Close resume preview" class="crystal-pill w-9 h-9 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="resume-sheet" class="p-gutter-lg sm:p-gutter-xl overflow-y-auto space-y-gutter-lg text-light-on-surface dark:text-dark-on-surface">
+        <div class="border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 pb-gutter-md flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-xs">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Rohit Sharma</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">B.Tech Computer Science &amp; Engineering (AI/ML) · Class of 2025</p>
+          </div>
+          <div class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant space-y-0.5 sm:text-right">
+            <div>rohit.ai@dev.io · Bengaluru / New Delhi, India</div>
+            <div>github.com/Officialbyrohit · linkedin.com/in/rohit-sharma</div>
+          </div>
+        </div>
+
+        <section>
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary mb-gutter-xs">Experience</h2>
+          <div class="space-y-gutter-sm font-body text-body-md">
+            <div>
+              <div class="flex flex-wrap justify-between font-semibold">
+                <span>AI/ML Engineering Intern — TensorScale Labs</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2024 — Present</span>
+              </div>
+              <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">Engineered automated evaluation benchmarks for fine-tuned LLMs; reduced inference latency by 34% using vLLM, speculative decoding, and FP8 quantization on AWS EC2 multi-GPU clusters.</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap justify-between font-semibold">
+                <span>Full-Stack Developer Fellow — OpenDev Initiative</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2023 — 2024</span>
+              </div>
+              <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">Led community telemetry dashboards and distributed caching with Next.js, Node.js, Redis Pub/Sub, and Docker.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary mb-gutter-xs">Education</h2>
+          <div class="flex flex-wrap justify-between font-body text-body-md font-semibold">
+            <span>B.Tech in CSE (AI/ML) — Apex Institute of Technology</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2021 — 2025 · CGPA 8.9/10</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">Dean's List (Top 3%), AI Lab Lead, Teaching Assistant (DSA).</p>
+        </section>
+
+        <section>
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary mb-gutter-xs">Featured Projects</h2>
+          <ul class="space-y-1.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+            <li><strong class="text-light-on-surface dark:text-dark-on-surface">NeuroRAG:</strong> Local enterprise RAG engine (PyTorch, FastAPI, Qdrant, React) — ~45ms query latency, 94.8% context precision across 250K+ documents.</li>
+            <li><strong class="text-light-on-surface dark:text-dark-on-surface">AgenticCode:</strong> Multi-agent dev assistant (Python, LangGraph, Claude 3.5, Docker) — 98.2% PR test pass rate in isolated sandboxes.</li>
+            <li><strong class="text-light-on-surface dark:text-dark-on-surface">Chronos DEX:</strong> Sub-180ms crypto liquidity &amp; sentiment execution monitor (Next.js 14, TypeScript, Python).</li>
+            <li><strong class="text-light-on-surface dark:text-dark-on-surface">OmniCanvas:</strong> 60 FPS AI wireframe-to-React/Tailwind generator (React 19, WebSockets, Canvas API).</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary mb-gutter-xs">Skills &amp; Achievements</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong class="text-light-on-surface dark:text-dark-on-surface">Stack:</strong> Python, TypeScript/JS, C++, SQL, PyTorch, LangChain, LlamaIndex, HuggingFace, React 19, Next.js 14, FastAPI, PostgreSQL, Redis, Docker, Qdrant.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1"><strong class="text-light-on-surface dark:text-dark-on-surface">Awards &amp; Certs:</strong> 1st Place HackAI Global 2024, Smart India Hackathon Finalist, AWS Certified ML Specialty, Deep Learning &amp; NLP Specializations (DeepLearning.AI).</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="main.js"></script>
+</body>
+</html>

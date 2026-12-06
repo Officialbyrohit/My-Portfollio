@@ -1,0 +1,398 @@
+/* ==========================================================================
+   Rohit Sharma Portfolio — Enhanced Olive-Lime Crystal Glass Design System
+   ========================================================================== */
+
+:root {
+  --hm-0: rgba(230, 234, 216, 0.75);
+  --hm-0-stroke: rgba(114, 122, 100, 0.35);
+  --hm-1: #c6f090;
+  --hm-2: #99d83b;
+  --hm-3: #6ca812;
+  --hm-4: #416900;
+  --scrollbar-track: #f1f6e3;
+  --scrollbar-thumb: #c1cab0;
+  --scrollbar-thumb-hover: #416900;
+  --hm-glow: rgba(65, 105, 0, 0.45);
+  --glass-glint: rgba(255, 255, 255, 0.6);
+  --glass-border-hover: rgba(65, 105, 0, 0.45);
+}
+
+html.dark {
+  --hm-0: rgba(23, 26, 21, 0.75);
+  --hm-0-stroke: rgba(139, 145, 132, 0.25);
+  --hm-1: rgba(158, 233, 57, 0.22);
+  --hm-2: rgba(158, 233, 57, 0.48);
+  --hm-3: #84cc16;
+  --hm-4: #9ee939;
+  --scrollbar-track: #0b0d0a;
+  --scrollbar-thumb: #20241d;
+  --scrollbar-thumb-hover: #84cc16;
+  --hm-glow: rgba(158, 233, 57, 0.65);
+  --glass-glint: rgba(158, 233, 57, 0.055);
+  --glass-border-hover: rgba(158, 233, 57, 0.45);
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+  transition: background-color 220ms cubic-bezier(0.2, 0, 0, 1), color 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Material Symbols alignment */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Architectural Ambient Grid & Soft Studio Vignette */
+.ambient-grid {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 70%),
+    linear-gradient(to right, rgba(24, 29, 18, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 29, 18, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
+html.dark .ambient-grid {
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(255, 255, 255, 0.032), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* --------------------------------------------------------------------------
+   Layered Crystal Glassmorphism Tiers
+   -------------------------------------------------------------------------- */
+
+/* Primary Frosted Card Glass */
+.crystal-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(249, 250, 247, 0.58) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 0 rgba(22, 25, 20, 0.05),
+    0 14px 36px -14px rgba(22, 25, 20, 0.12);
+  transition:
+    border-color 180ms ease-out,
+    box-shadow 220ms cubic-bezier(0.2, 0, 0, 1),
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.dark .crystal-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(28, 30, 27, 0.56) 0%,
+    rgba(14, 16, 13, 0.42) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.42),
+    0 18px 42px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* Sticky Header & Footer High-Blur Glass */
+.crystal-chrome {
+  background: rgba(249, 250, 247, 0.76);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.88),
+    0 8px 28px -12px rgba(22, 25, 20, 0.08);
+}
+
+html.dark .crystal-chrome {
+  background: rgba(11, 13, 10, 0.74);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* Nested / Subtle Inner Glass Wells */
+.crystal-well {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.82);
+}
+
+html.dark .crystal-well {
+  background: rgba(10, 12, 9, 0.5);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Compact Frosted Glass Pills & Icon Buttons */
+.crystal-pill {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 4px 14px -6px rgba(22, 25, 20, 0.08);
+}
+
+html.dark .crystal-pill {
+  background: rgba(28, 30, 27, 0.54);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.13),
+    0 6px 18px -8px rgba(0, 0, 0, 0.5);
+}
+
+/* Modal Deep Frosted Glass */
+.crystal-modal {
+  background: linear-gradient(
+    145deg,
+    rgba(252, 253, 250, 0.92) 0%,
+    rgba(244, 246, 241, 0.88) 100%
+  );
+  backdrop-filter: blur(28px) saturate(155%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 24px 64px -16px rgba(22, 25, 20, 0.22);
+}
+
+html.dark .crystal-modal {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 25, 21, 0.9) 0%,
+    rgba(11, 13, 10, 0.88) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 28px 72px -16px rgba(0, 0, 0, 0.8);
+}
+
+/* Interactive Specular Pointer Glint & Hover Lift */
+.glass-interactive {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--glass-x, 50%) var(--glass-y, -20%),
+    var(--glass-glint),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  z-index: 0;
+}
+
+.glass-interactive > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-interactive:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 20px 44px -16px rgba(22, 25, 20, 0.16),
+    0 0 0 1px rgba(65, 105, 0, 0.12);
+}
+
+html.dark .glass-interactive:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 24px 52px -16px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(158, 233, 57, 0.18);
+}
+
+.glass-interactive:hover::after {
+  opacity: 1;
+}
+
+/* Subtle slow ambient orb float */
+@keyframes orbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18px, 14px, 0) scale(1.04);
+  }
+}
+
+.ambient-orb {
+  animation: orbDrift 16s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Project card filtering transitions */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.project-card.is-entering {
+  animation: cardFadeIn 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+/* Subtle section scroll reveal */
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms cubic-bezier(0.2, 0, 0, 1),
+    transform 300ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SVG Heatmap cells */
+.heatmap-cell {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 120ms ease-out, filter 120ms ease-out;
+}
+
+.heatmap-cell:hover,
+.heatmap-cell:focus-visible {
+  transform: scale(1.35);
+  filter: drop-shadow(0 0 5px var(--hm-glow));
+  cursor: pointer;
+  outline: none;
+}
+
+.hm-0 {
+  fill: var(--hm-0);
+  stroke: var(--hm-0-stroke);
+  stroke-width: 0.6;
+}
+.hm-1 {
+  fill: var(--hm-1);
+}
+.hm-2 {
+  fill: var(--hm-2);
+}
+.hm-3 {
+  fill: var(--hm-3);
+}
+.hm-4 {
+  fill: var(--hm-4);
+}
+
+/* Accessible keyboard focus indicator across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--scrollbar-thumb-hover);
+  outline-offset: 2px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .reveal-fade-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .project-card.is-entering {
+    animation: none;
+  }
+  .glass-interactive:hover {
+    transform: none;
+  }
+  .glass-interactive::after,
+  .ambient-orb,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+  .glass-interactive::after {
+    display: none;
+  }
+}
+
+/* Print layout: isolate structured Resume Sheet when Resume Modal is open */
+@media print {
+  body:has(#resume-modal:not(.hidden)) > *:not(#resume-modal) {
+    display: none !important;
+  }
+  #resume-modal:not(.hidden) {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  #resume-modal-backdrop,
+  .no-print {
+    display: none !important;
+  }
+  #resume-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    color: #181d12 !important;
+    background: #ffffff !important;
+  }
+}
