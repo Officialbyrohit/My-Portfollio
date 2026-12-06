@@ -1,5 +1,5 @@
 /**
- * Rohit Sharma Portfolio — Interactive Client Logic
+ * Rohit Kumar Portfolio — Interactive Client Logic
  */
 document.addEventListener("DOMContentLoaded", () => {
   const htmlEl = document.documentElement;
@@ -139,89 +139,136 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------------------------------------------------------------------------
-  // 4. Project Live Demo & Architecture Modal
+  // 4. Credit Risk Interactive Sandbox & Architecture Demo Modal
   // ---------------------------------------------------------------------------
+  const SANDBOX_DEFAULTS = {
+    income: 80000,
+    score: 760,
+    dti: 20,
+    loan: 20000,
+  };
+
+  const riskIncomeInput = document.getElementById("risk-income");
+  const riskScoreInput = document.getElementById("risk-score");
+  const riskDtiInput = document.getElementById("risk-dti");
+  const riskLoanInput = document.getElementById("risk-loan");
+  const sandboxResetBtn = document.getElementById("sandbox-reset-btn");
+
+  const riskIncomeVal = document.getElementById("risk-income-val");
+  const riskScoreVal = document.getElementById("risk-score-val");
+  const riskDtiVal = document.getElementById("risk-dti-val");
+  const riskLoanVal = document.getElementById("risk-loan-val");
+  const riskClassLabel = document.getElementById("risk-class-label");
+  const riskPercentVal = document.getElementById("risk-percent-val");
+  const riskProgressFill = document.getElementById("risk-progress-fill");
+  const riskAiInsight = document.getElementById("risk-ai-insight");
+
+  function computeCreditHealth(income, score, dti, loan) {
+    const scoreNorm = Math.max(0, Math.min(1, (score - 300) / 550));
+    const dtiNorm = Math.max(0, Math.min(1, 1 - dti / 65));
+    const ltiNorm = Math.max(0, Math.min(1, 1 - loan / Math.max(income, 1)));
+
+    // Weighted model calibrated to sample defaults ($80k, 760 FICO, 20% DTI, $20k loan) -> 84% (LOW RISK – APPROVED)
+    const rawScore = 28 + 37 * scoreNorm + 19 * dtiNorm + 16 * ltiNorm;
+    const percent = Math.max(12, Math.min(98, Math.round(rawScore)));
+
+    let tier = "MEDIUM RISK – REVIEW";
+    let textClass = "text-amber-400";
+    let barClass = "bg-amber-500";
+    let insight = `Gemini AI Insight: Moderate credit profile (FICO ${score}, DTI ${dti}%). Recommend manual review for $${loan.toLocaleString()} loan request.`;
+
+    if (percent >= 75) {
+      tier = "LOW RISK – APPROVED";
+      textClass = "text-dark-primary";
+      barClass = "bg-dark-primary";
+      insight = `Gemini AI Insight: Strong FICO profile (${score}) and low DTI ratio (${dti}%) support automated approval for $${loan.toLocaleString()} requested loan.`;
+    } else if (percent < 55) {
+      tier = "HIGH RISK – DECLINED";
+      textClass = "text-rose-400";
+      barClass = "bg-rose-500";
+      insight = `Gemini AI Insight: Elevated credit exposure (DTI ${dti}%, FICO ${score}). Recommend debt reduction or lower requested loan below $${loan.toLocaleString()}.`;
+    }
+
+    return { income, score, dti, loan, percent, tier, textClass, barClass, insight };
+  }
+
+  let latestCreditState = computeCreditHealth(
+    SANDBOX_DEFAULTS.income,
+    SANDBOX_DEFAULTS.score,
+    SANDBOX_DEFAULTS.dti,
+    SANDBOX_DEFAULTS.loan
+  );
+
+  function renderCreditSandbox() {
+    if (!riskIncomeInput || !riskScoreInput || !riskDtiInput || !riskLoanInput) return;
+
+    const income = Number(riskIncomeInput.value) || SANDBOX_DEFAULTS.income;
+    const score = Number(riskScoreInput.value) || SANDBOX_DEFAULTS.score;
+    const dti = Number(riskDtiInput.value) || SANDBOX_DEFAULTS.dti;
+    const loan = Number(riskLoanInput.value) || SANDBOX_DEFAULTS.loan;
+
+    latestCreditState = computeCreditHealth(income, score, dti, loan);
+
+    if (riskIncomeVal) riskIncomeVal.textContent = `$${income.toLocaleString()}`;
+    if (riskScoreVal) riskScoreVal.textContent = String(score);
+    if (riskDtiVal) riskDtiVal.textContent = `${dti}%`;
+    if (riskLoanVal) riskLoanVal.textContent = `$${loan.toLocaleString()}`;
+
+    if (riskPercentVal) riskPercentVal.textContent = `${latestCreditState.percent}%`;
+    if (riskClassLabel) {
+      riskClassLabel.textContent = latestCreditState.tier;
+      riskClassLabel.className = `font-mono text-title-md font-semibold ${latestCreditState.textClass}`;
+    }
+    if (riskProgressFill) {
+      riskProgressFill.style.width = `${latestCreditState.percent}%`;
+      riskProgressFill.className = `h-full transition-all duration-150 ${latestCreditState.barClass}`;
+    }
+    if (riskAiInsight) {
+      riskAiInsight.textContent = latestCreditState.insight;
+    }
+  }
+
+  [riskIncomeInput, riskScoreInput, riskDtiInput, riskLoanInput].forEach((input) => {
+    if (input) input.addEventListener("input", renderCreditSandbox);
+  });
+
+  if (sandboxResetBtn) {
+    sandboxResetBtn.addEventListener("click", () => {
+      if (riskIncomeInput) riskIncomeInput.value = String(SANDBOX_DEFAULTS.income);
+      if (riskScoreInput) riskScoreInput.value = String(SANDBOX_DEFAULTS.score);
+      if (riskDtiInput) riskDtiInput.value = String(SANDBOX_DEFAULTS.dti);
+      if (riskLoanInput) riskLoanInput.value = String(SANDBOX_DEFAULTS.loan);
+      renderCreditSandbox();
+    });
+  }
+
+  renderCreditSandbox();
+
+  function getCreditDemoData() {
+    const s = latestCreditState;
+    return {
+      badge: "AI/ML · Apr 2026",
+      title: "Explainable Credit Risk Modeling System",
+      subtitle: "AI-powered credit risk analysis application using Gemini AI for explainable predictions and transparent decision breakdowns.",
+      github: "https://github.com/Officialbyrohit",
+      metrics: [
+        { label: "Credit Score (FICO)", value: String(s.score) },
+        { label: "Assessment Score", value: `${s.percent}%` },
+        { label: "Risk Verdict", value: s.tier },
+      ],
+      pipeline: [
+        "1. Applicant Parameter Intake (Income, Credit Score, DTI %, Loan Amount)",
+        "2. Credit Health & Debt-to-Income Feature Evaluation",
+        "3. Gemini AI Explainability Rationale Generation",
+        "4. Interactive, User-Friendly Risk Verdict & Result Presentation",
+      ],
+      samplePrompt: `Analyze applicant: Income $${s.income.toLocaleString()} | Credit Score ${s.score} | DTI ${s.dti}% | Loan $${s.loan.toLocaleString()}`,
+      sampleOutput: `VERDICT: ${s.tier} (${s.percent}%)\n${s.insight}`,
+    };
+  }
+
   const projectDemos = {
-    neurorag: {
-      badge: "AI/ML · v2.1",
-      title: "NeuroRAG: Local LLM Enterprise Knowledge Engine",
-      subtitle: "Hybrid dense + sparse vector retrieval with cross-encoder reranking and zero-egress local inference.",
-      github: "https://github.com/Officialbyrohit/neurorag",
-      metrics: [
-        { label: "Query Latency (p95)", value: "45.2ms" },
-        { label: "Context Precision", value: "94.8%" },
-        { label: "Indexed Chunks", value: "250,400+" },
-      ],
-      pipeline: [
-        "1. Document Ingestion & Semantic Chunking (512 tok / 64 overlap)",
-        "2. Hybrid Qdrant Search (BGE-Large Dense + BM25 Sparse Vectors)",
-        "3. Cross-Encoder Rerank + Citation Graph Verification",
-        "4. Quantized Llama-3-8B Streaming Generation (GGUF / vLLM)",
-      ],
-      samplePrompt: "Summarize Q3 SOC-2 encryption compliance rules across internal policies.",
-      sampleOutput:
-        "[cite: sec-policy-v4.pdf#p12] All at-rest vector indices use AES-256-GCM encryption; TLS 1.3 enforced on internal gRPC Qdrant ports. Faithfulness score: 0.971.",
-    },
-    agentic: {
-      badge: "Automation · v1.4",
-      title: "AgenticCode: Multi-Agent Dev Assistant",
-      subtitle: "Cooperative LangGraph state machine orchestrating automated unit tests, linting, and PR verification.",
-      github: "https://github.com/Officialbyrohit/agenticcode",
-      metrics: [
-        { label: "Agent Nodes", value: "4 Cooperative" },
-        { label: "PR Test Pass Rate", value: "98.2%" },
-        { label: "Isolation", value: "Docker Sandbox" },
-      ],
-      pipeline: [
-        "1. Planner Agent parses git diff & AST dependency graph",
-        "2. Test-Gen Agent writes edge-case pytest / vitest assertions",
-        "3. Security Agent scans secrets & unsafe patterns inside Docker",
-        "4. Reviewer Agent summarizes verified diff & confidence report",
-      ],
-      samplePrompt: "Audit PR #418: refactor auth/token_refresh.py & generate regression tests.",
-      sampleOutput:
-        "Generated 7 unit tests (7/7 passed in 1.4s). Caught unhandled expired refresh token edge case at line 64 and patched automatically.",
-    },
-    chronos: {
-      badge: "Trading / Crypto · v3.0",
-      title: "Chronos: Decentralized Algorithmic DEX",
-      subtitle: "Sub-second liquidity telemetry and sentiment-weighted execution monitor over on-chain WebSockets.",
-      github: "https://github.com/Officialbyrohit/chronos-dex",
-      metrics: [
-        { label: "Tick Latency", value: "< 180ms" },
-        { label: "Volume Tracked", value: "$4.2M" },
-        { label: "Signal Streams", value: "On-chain + Social" },
-      ],
-      pipeline: [
-        "1. WebSocket Mempool & Liquidity Pool Event Listener",
-        "2. Real-time NLP Sentiment Scorer (X + Reddit Streams)",
-        "3. Risk Engine Slippage & Gas Bound Validation",
-        "4. Non-blocking Next.js 14 Depth Chart & Orderbook Stream",
-      ],
-      samplePrompt: "Evaluate ETH/USDC pool depth anomaly + social velocity spike.",
-      sampleOutput:
-        "Tick #99412: Liquidity imbalance +1.8% detected (142ms). Sentiment index: +0.68 bullish. Simulated limit hedge placed within 0.15% slippage cap.",
-    },
-    omnicanvas: {
-      badge: "Web & Tools · v0.8",
-      title: "OmniCanvas: AI Interface Wireframer",
-      subtitle: "Interactive 60 FPS browser canvas translating freehand wireframes directly into clean React + Tailwind code.",
-      github: "https://github.com/Officialbyrohit/omnicanvas",
-      metrics: [
-        { label: "Canvas Frame Rate", value: "60 FPS" },
-        { label: "Markup Accuracy", value: "96.4%" },
-        { label: "Sync Latency", value: "22ms" },
-      ],
-      pipeline: [
-        "1. HTML5 Canvas Vector Stroke & Bounding Box Extraction",
-        "2. Layout Heuristic + Vision Classifier (Grid / Card / Nav)",
-        "3. Streaming AST Code Emitter (React 19 + Tailwind CSS)",
-        "4. Sandboxed Live Preview Frame with Instant Hot-Reload",
-      ],
-      samplePrompt: "Convert sketched 3-column bento grid wireframe into responsive Tailwind JSX.",
-      sampleOutput:
-        '<div class="grid grid-cols-1 md:grid-cols-3 gap-6">\n  <article class="rounded-lg p-6 border">...</article>\n</div>  /* Compiled in 21ms */',
-    },
+    creditrisk: getCreditDemoData,
   };
 
   const demoModal = document.getElementById("demo-modal");
@@ -248,8 +295,13 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/'/g, "&#39;");
   }
 
+  function resolveDemoData(key) {
+    const entry = projectDemos[key];
+    return typeof entry === "function" ? entry() : entry;
+  }
+
   function openDemoModal(projectKey, triggerEl) {
-    const data = projectDemos[projectKey];
+    const data = resolveDemoData(projectKey);
     if (!data || !demoModal) return;
 
     activeDemoKey = projectKey;
@@ -277,9 +329,9 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
 
     demoPreview.innerHTML = `
-      <div class="text-dark-outline mb-1">// Input Query / Trigger</div>
+      <div class="text-dark-outline mb-1">// Input Query / Parameters</div>
       <div class="text-dark-on-surface mb-3">&gt; ${escapeHtml(data.samplePrompt)}</div>
-      <div class="text-dark-primary font-semibold">Click "Simulate Trace" to execute live pipeline preview.</div>
+      <div class="text-dark-primary font-semibold">Click "Simulate Trace" to run Gemini AI prediction rationale.</div>
     `;
 
     demoModal.classList.remove("hidden");
@@ -309,22 +361,23 @@ document.addEventListener("DOMContentLoaded", () => {
   if (demoRunBtn) {
     demoRunBtn.addEventListener("click", () => {
       if (!activeDemoKey) return;
-      const data = projectDemos[activeDemoKey];
+      renderCreditSandbox();
+      const data = resolveDemoData(activeDemoKey);
       demoRunBtn.disabled = true;
       demoPreview.innerHTML = `
-        <div class="text-dark-outline mb-1">// Input Query / Trigger</div>
+        <div class="text-dark-outline mb-1">// Input Query / Parameters</div>
         <div class="text-dark-on-surface mb-3">&gt; ${escapeHtml(data.samplePrompt)}</div>
-        <div class="text-dark-secondary animate-pulse">Running simulation trace...</div>
+        <div class="text-dark-secondary animate-pulse">Running Gemini AI explainability trace...</div>
       `;
       setTimeout(() => {
         demoPreview.innerHTML = `
-          <div class="text-dark-outline mb-1">// Input Query / Trigger</div>
+          <div class="text-dark-outline mb-1">// Input Query / Parameters</div>
           <div class="text-dark-on-surface mb-3">&gt; ${escapeHtml(data.samplePrompt)}</div>
           <div class="text-dark-outline mb-1">// Output Trace [200 OK]</div>
           <pre class="whitespace-pre-wrap text-dark-primary font-mono text-label-sm leading-relaxed">${escapeHtml(data.sampleOutput)}</pre>
         `;
         demoRunBtn.disabled = false;
-      }, 500);
+      }, 350);
     });
   }
 
@@ -384,7 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Rohit_Sharma_Resume</title>
+<title>Rohit_Kumar_Resume</title>
 <style>
   body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 24px; color: #181D12; line-height: 1.55; }
   h1, h2, h3 { margin: 0 0 6px; }
@@ -398,7 +451,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Rohit_Sharma_Resume.html";
+      a.download = "Rohit_Kumar_Resume.html";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -416,70 +469,36 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------------------------------------------------------------------------
-  // 6. Full 52-Week GitHub Contribution Heatmap & Viewport-Clamped Tooltip
+  // 6. Decorative Activity Cadence Matrix (Visual Tile Grid — Non-Numerical)
   // ---------------------------------------------------------------------------
   const svg = document.getElementById("contribution-svg");
   const tooltip = document.getElementById("heatmap-tooltip");
-  const contribTotalEl = document.getElementById("github-contrib-total");
 
   if (svg) {
-    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const startX = 16;
     const startY = 20;
     const cellSize = 10;
     const colGap = 14.5;
     const rowGap = 13;
 
-    let seed = 42024;
+    let seed = 42026;
     function nextRand() {
       seed = (seed * 1664525 + 1013904223) % 4294967296;
       return seed / 4294967296;
     }
 
-    const startDate = new Date(2024, 0, 1);
-    let totalCommits = 0;
-    let lastMonthLabeled = -1;
     const fragment = document.createDocumentFragment();
     const ns = "http://www.w3.org/2000/svg";
 
     for (let week = 0; week < 52; week++) {
       const x = startX + week * colGap;
-      const weekDate = new Date(startDate);
-      weekDate.setDate(startDate.getDate() + week * 7);
-      const month = weekDate.getMonth();
-
-      if (month !== lastMonthLabeled && week < 50) {
-        const label = document.createElementNS(ns, "text");
-        label.setAttribute("x", String(x));
-        label.setAttribute("y", "11");
-        label.setAttribute("font-family", "Spline Sans Mono, monospace");
-        label.setAttribute("font-size", "9");
-        label.setAttribute("fill", "currentColor");
-        label.setAttribute("opacity", "0.8");
-        label.textContent = monthNames[month];
-        fragment.appendChild(label);
-        lastMonthLabeled = month;
-      }
-
       for (let day = 0; day < 7; day++) {
-        const cellDate = new Date(startDate);
-        cellDate.setDate(startDate.getDate() + week * 7 + day);
         const r = nextRand();
-
-        let commits = 0;
-        const burst = week % 7 === 2 || week > 36;
-        if (r > 0.88) commits = burst ? 11 : 8;
-        else if (r > 0.65) commits = burst ? 6 : 4;
-        else if (r > 0.35) commits = 2;
-        else if (r > 0.22) commits = 1;
-
-        totalCommits += commits;
-
         let levelClass = "hm-0";
-        if (commits >= 9) levelClass = "hm-4";
-        else if (commits >= 5) levelClass = "hm-3";
-        else if (commits >= 2) levelClass = "hm-2";
-        else if (commits === 1) levelClass = "hm-1";
+        if (r > 0.88) levelClass = "hm-4";
+        else if (r > 0.65) levelClass = "hm-3";
+        else if (r > 0.38) levelClass = "hm-2";
+        else if (r > 0.22) levelClass = "hm-1";
 
         const rect = document.createElementNS(ns, "rect");
         rect.setAttribute("x", String(x));
@@ -487,53 +506,15 @@ document.addEventListener("DOMContentLoaded", () => {
         rect.setAttribute("width", String(cellSize));
         rect.setAttribute("height", String(cellSize));
         rect.setAttribute("rx", "2");
-        rect.setAttribute("tabindex", "0");
         rect.setAttribute("class", `heatmap-cell ${levelClass}`);
-
-        const formattedDate = `${monthNames[cellDate.getMonth()]} ${cellDate.getDate()}, 2024`;
-        const commitLabel = `${commits} ${commits === 1 ? "commit" : "commits"}`;
-        rect.setAttribute("data-date", formattedDate);
-        rect.setAttribute("data-commits", commitLabel);
-        rect.setAttribute("aria-label", `${commitLabel} on ${formattedDate}`);
-
         fragment.appendChild(rect);
       }
     }
 
     svg.innerHTML = "";
     svg.appendChild(fragment);
-
-    if (contribTotalEl) {
-      contribTotalEl.textContent = `${totalCommits.toLocaleString()} contributions in 2024`;
-    }
-
     if (tooltip) {
-      function positionTooltip(clientX, clientY) {
-        const tw = tooltip.offsetWidth || 160;
-        const clampedLeft = Math.min(Math.max(clientX + 12, 12), window.innerWidth - tw - 12);
-        const clampedTop = Math.max(clientY - 34, 12);
-        tooltip.style.left = `${clampedLeft}px`;
-        tooltip.style.top = `${clampedTop}px`;
-      }
-
-      svg.querySelectorAll(".heatmap-cell").forEach((cell) => {
-        const show = (clientX, clientY) => {
-          const date = cell.getAttribute("data-date");
-          const commits = cell.getAttribute("data-commits");
-          tooltip.innerHTML = `<span class="text-light-primary dark:text-dark-primary font-semibold">${commits}</span> on ${date}`;
-          tooltip.classList.remove("hidden");
-          positionTooltip(clientX, clientY);
-        };
-
-        cell.addEventListener("mouseenter", (e) => show(e.clientX, e.clientY));
-        cell.addEventListener("mousemove", (e) => positionTooltip(e.clientX, e.clientY));
-        cell.addEventListener("mouseleave", () => tooltip.classList.add("hidden"));
-        cell.addEventListener("focus", () => {
-          const r = cell.getBoundingClientRect();
-          show(r.left, r.top);
-        });
-        cell.addEventListener("blur", () => tooltip.classList.add("hidden"));
-      });
+      tooltip.classList.add("hidden");
     }
   }
 
@@ -640,17 +621,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const revealElements = document.querySelectorAll(".reveal-fade-up");
   if (!prefersReducedMotion) {
+    const revealInViewport = () => {
+      const viewBottom = window.innerHeight + 140;
+      revealElements.forEach((el) => {
+        if (!el.classList.contains("active") && el.getBoundingClientRect().top <= viewBottom) {
+          el.classList.add("active");
+        }
+      });
+    };
+
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("active");
+            revealObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.01, rootMargin: "0px 0px 120px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 140px 0px" }
     );
     revealElements.forEach((el) => revealObserver.observe(el));
+    window.addEventListener("scroll", revealInViewport, { passive: true });
+    window.addEventListener("hashchange", revealInViewport);
+    revealInViewport();
   } else {
     revealElements.forEach((el) => el.classList.add("active"));
   }
@@ -658,6 +652,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------------------------------------------------------------------------
   // 9. Copy Email Utility & Contact Form Micro-interaction
   // ---------------------------------------------------------------------------
+  const TARGET_EMAIL = "officialbyrohitkumar@gmail.com";
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const copyEmailIcon = document.getElementById("copy-email-icon");
   const copyEmailLabel = document.getElementById("copy-email-label");
@@ -667,7 +662,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       e.stopPropagation();
       try {
-        await navigator.clipboard.writeText("rohit.ai@dev.io");
+        await navigator.clipboard.writeText(TARGET_EMAIL);
         if (copyEmailIcon) copyEmailIcon.textContent = "check";
         copyEmailLabel.textContent = "Copied!";
         setTimeout(() => {
@@ -675,7 +670,7 @@ document.addEventListener("DOMContentLoaded", () => {
           copyEmailLabel.textContent = "Copy";
         }, 1800);
       } catch {
-        copyEmailLabel.textContent = "rohit.ai@dev.io";
+        copyEmailLabel.textContent = TARGET_EMAIL;
       }
     });
   }
@@ -698,34 +693,55 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const nameInput = document.getElementById("contact-name");
+      const emailInput = document.getElementById("contact-email");
+      const scopeInput = document.getElementById("contact-scope");
+      const messageInput = document.getElementById("contact-message");
+
       const senderName = nameInput ? nameInput.value.trim() : "";
+      const senderEmail = emailInput ? emailInput.value.trim() : "";
+      const scope = scopeInput ? scopeInput.value.trim() : "Portfolio Inquiry";
+      const messageBody = messageInput ? messageInput.value.trim() : "";
 
       submitBtn.disabled = true;
       submitIcon.textContent = "sync";
       submitIcon.classList.add("animate-spin");
-      submitText.textContent = "Sending...";
+      submitText.textContent = "Opening Draft...";
+
+      const subject = `${scope}${senderName ? ` — from ${senderName}` : ""}`;
+      const body = [
+        senderName ? `Name: ${senderName}` : "",
+        senderEmail ? `Reply-To: ${senderEmail}` : "",
+        "",
+        messageBody,
+      ]
+        .filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""))
+        .join("\n");
+
+      const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoHref;
 
       setTimeout(() => {
         submitIcon.textContent = "check";
         submitIcon.classList.remove("animate-spin");
-        submitText.textContent = "Sent!";
+        submitText.textContent = "Draft Ready!";
 
-        if (successText && senderName) {
-          successText.textContent = `Thanks ${senderName}! Your message has been queued — Rohit will reply within 24 hours.`;
+        if (successText) {
+          successText.textContent = senderName
+            ? `Thanks ${senderName}! Email draft prepared for ${TARGET_EMAIL}.`
+            : `Email draft prepared for ${TARGET_EMAIL}.`;
         }
         successAlert.classList.remove("hidden");
-        contactForm.reset();
 
         setTimeout(() => {
           submitIcon.textContent = "send";
           submitText.textContent = "Send Message";
           submitBtn.disabled = false;
-        }, 2000);
+        }, 1600);
 
         setTimeout(() => {
           successAlert.classList.add("hidden");
         }, 8000);
-      }, 850);
+      }, 350);
     });
   }
 
