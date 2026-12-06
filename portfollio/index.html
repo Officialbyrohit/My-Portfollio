@@ -7,20 +7,6 @@
   <title>Rohit Kumar — AI/ML Engineering Student</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310150A'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%2384CC16' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%239EE939'%3ERK%3C/text%3E%3C/svg%3E" />
 
-  <!-- Apply saved theme before first paint to prevent flash -->
-  <script>
-    (() => {
-      try {
-        const saved = localStorage.getItem("rohit-portfolio-theme");
-        if (saved === "light") {
-          document.documentElement.classList.remove("dark");
-        } else if (saved === "dark") {
-          document.documentElement.classList.add("dark");
-        }
-      } catch {}
-    })();
-  </script>
-
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -152,8 +138,7 @@
     <!-- Top Navigation -->
     <header class="sticky top-0 z-40 crystal-chrome border-b border-light-outline-variant/60 dark:border-dark-outline-variant/50">
       <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
-        <a href="#home" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded">
-          <span class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-lg shadow-sm">RK</span>
+        <a href="#home" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded">
           <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Rohit Kumar</span>
         </a>
 
@@ -166,10 +151,6 @@
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
-          <button id="theme-toggle-btn" type="button" aria-label="Switch to Light Mode" aria-pressed="true" title="Switch to Light Mode" class="crystal-pill inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
-            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md transition-transform duration-surface-enter" aria-hidden="true">light_mode</span>
-          </button>
-
           <a href="#contact" class="hidden sm:inline-flex whitespace-nowrap items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_20px_-6px_rgba(132,204,22,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
             <span>Hire Me</span>
           </a>
@@ -191,14 +172,11 @@
         <a href="#projects" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
           <span>Projects</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">03</span>
         </a>
-        <a href="#github" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-          <span>GitHub Profile</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">04</span>
-        </a>
         <a href="#experience" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-          <span>Education &amp; Certs</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">05</span>
+          <span>Education &amp; Certs</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">04</span>
         </a>
         <a href="#contact" class="mobile-nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container/60 dark:hover:bg-dark-surface-container/60 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-          <span>Contact</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">06</span>
+          <span>Contact</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">05</span>
         </a>
         <div class="pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center gap-gutter-sm">
           <a href="#resume" class="resume-trigger flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
@@ -214,79 +192,25 @@
       <!-- 1. HERO SECTION                                                     -->
       <!-- =================================================================== -->
       <section id="home" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin pt-section pb-gutter-xl">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
-          <div class="md:col-span-7 flex flex-col items-start gap-gutter-lg">
-            <span class="crystal-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-primary dark:text-dark-primary border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm">
-              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">terminal</span>
-              <span>B.Tech CSE (AI &amp; ML) · Lovely Professional University</span>
-            </span>
+        <div class="max-w-3xl flex flex-col items-start gap-gutter-lg">
+          <h1 class="font-display text-display-lg-mobile md:text-[42px] md:leading-[48px] lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Building intelligent systems &amp; thoughtful <span class="text-light-primary dark:text-dark-primary">software.</span>
+          </h1>
 
-            <h1 class="font-display text-display-lg-mobile md:text-[42px] md:leading-[48px] lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-              Building intelligent systems &amp; thoughtful <span class="text-light-primary dark:text-dark-primary">software.</span>
-            </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            I'm Rohit Kumar, an AI/ML Engineering student pursuing B.Tech CSE (AI &amp; ML) at Lovely Professional University. Passionate about machine learning, software development, and building intelligent web applications.
+          </p>
 
-            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
-              I'm Rohit Kumar, an AI/ML Engineering student pursuing B.Tech CSE (AI &amp; ML) at Lovely Professional University. Passionate about machine learning, software development, and building intelligent web applications.
-            </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#projects" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_20px_-6px_rgba(132,204,22,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+              <span>Explore Projects</span>
+            </a>
 
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="#projects" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_20px_-6px_rgba(132,204,22,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
-                <span>Explore Projects</span>
-              </a>
-
-              <a href="#resume" class="resume-trigger crystal-pill inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
-                <span>View Resume</span>
-              </a>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
-                <span>github.com/Officialbyrohit</span>
-              </a>
-              <span aria-hidden="true" class="text-light-outline-variant dark:text-dark-outline-variant">·</span>
-              <a href="https://www.linkedin.com/in/rohit-kumar-22577135a/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
-                <span>LinkedIn</span>
-              </a>
-              <span aria-hidden="true" class="text-light-outline-variant dark:text-dark-outline-variant">·</span>
-              <a href="mailto:officialbyrohitkumar@gmail.com" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">alternate_email</span>
-                <span>officialbyrohitkumar@gmail.com</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="md:col-span-5 flex justify-center md:justify-end">
-            <div class="relative w-full max-w-sm">
-              <!-- Subtle refraction halo behind portrait card -->
-              <div aria-hidden="true" class="pointer-events-none absolute -inset-4 rounded-3xl bg-light-primary-container/[0.04] dark:bg-dark-primary/[0.03] blur-2xl"></div>
-              <div class="crystal-surface glass-interactive relative w-full rounded-xl border p-gutter-md flex flex-col gap-gutter-md">
-                <div class="aspect-square w-full overflow-hidden rounded-lg bg-light-surface-container/60 dark:bg-dark-surface-container/60 relative">
-                  <img
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg7FTfubmakcdcl5Jri2dKLAElnXzbCizQKIndKdRTMiH6ACaiLZk5G9-mljiD6-_wAknXyrUWOonm2g4rUOeud5nXfHR7FHpt3vsgePxiHIU5a1jhQPyG3EW9_wRbRrUDELPGaO7turDuCKXdhGR121aTua9EdGUB8IB2RiGFNtRZPk-awRP0ikOfx4ChP7mILbGD1EQZTrS3gZnZjulw5CsYbkT2_r3gnTdpt5El"
-                    alt="Portrait artwork for Rohit Kumar, B.Tech CSE (AI &amp; ML) student"
-                    class="w-full h-full object-cover"
-                    onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center gap-2 bg-light-surface-container/70 dark:bg-dark-surface-container/70 text-light-primary dark:text-dark-primary\'><span class=\'font-display text-display-lg font-bold tracking-tight\'>RK</span><span class=\'font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant\'>AI/ML · B.TECH CSE</span></div>';"
-                  />
-                  <div class="crystal-pill absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
-                    <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
-                    <span>B.Tech CSE (AI &amp; ML) · LPU</span>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
-                  <div class="flex flex-col">
-                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Rohit Kumar</span>
-                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">AI/ML Engineering Student · LPU</span>
-                  </div>
-                  <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" aria-label="Visit Rohit Kumar GitHub profile" class="crystal-pill inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+            <a href="#resume" class="resume-trigger crystal-pill inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+              <span>View Resume</span>
+            </a>
           </div>
         </div>
 
@@ -602,105 +526,7 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- 4. OPEN SOURCE & GITHUB ACTIVITY                                    -->
-      <!-- =================================================================== -->
-      <section id="github" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Open Source</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">GitHub Telemetry</h2>
-          </div>
-
-          <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="crystal-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary self-start md:self-auto">
-            <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
-            <span>@Officialbyrohit</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
-          </a>
-        </div>
-
-        <div class="crystal-surface rounded-lg border p-gutter-lg flex flex-col gap-gutter-lg">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-            <div class="crystal-well glass-interactive p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex flex-col justify-between gap-gutter-sm">
-              <div class="flex flex-col gap-gutter-xs">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors">
-                    <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">bookmark</span>
-                    <span>credit-risk-modeling</span>
-                  </a>
-                  <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface-variant dark:text-dark-on-surface-variant">Featured</span>
-                </div>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Explainable Credit Risk Modeling System (Apr 2026) powered by Gemini AI with an interactive risk analysis interface.
-                </p>
-              </div>
-              <div class="flex flex-wrap items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>Gemini AI</span>
-                <span>Python · JS · HTML · CSS</span>
-              </div>
-            </div>
-
-            <div class="crystal-well glass-interactive p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex flex-col justify-between gap-gutter-sm">
-              <div class="flex flex-col gap-gutter-xs">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors">
-                    <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">code_blocks</span>
-                    <span>Officialbyrohit</span>
-                  </a>
-                  <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface-variant dark:text-dark-on-surface-variant">Profile</span>
-                </div>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  B.Tech CSE (AI &amp; ML) repositories, problem-solving practice, web projects, and n8n workflow explorations.
-                </p>
-              </div>
-              <div class="flex flex-wrap items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container"></span>Python · C · C++</span>
-                <span>mySQL · Figma · n8n</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex flex-wrap items-center justify-between gap-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              <span>Core Technology Focus · github.com/Officialbyrohit</span>
-              <span class="font-mono">AI/ML · Web · Tools</span>
-            </div>
-            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/80">
-              <div class="bg-light-primary dark:bg-dark-primary w-[35%]" title="Languages: Python, C, C++, JavaScript"></div>
-              <div class="bg-light-primary-container dark:bg-dark-primary-container w-[25%]" title="AI: Gemini AI & Prompt Engineering"></div>
-              <div class="bg-light-secondary dark:bg-dark-secondary w-[20%]" title="Web: HTML, CSS"></div>
-              <div class="bg-light-outline dark:bg-dark-outline w-[20%]" title="Tools & DB: mySQL, Figma, n8n"></div>
-            </div>
-            <div class="flex flex-wrap items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-1">
-              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>Python · C · C++ · JS</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container"></span>Gemini AI</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary"></span>HTML · CSS</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline"></span>mySQL · Figma · n8n</span>
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 relative">
-            <div class="flex flex-wrap items-center justify-between gap-gutter-sm font-label text-label-sm">
-              <span id="github-contrib-total" class="font-mono text-light-on-surface dark:text-dark-on-surface">Profile Highlights · View live repositories on @Officialbyrohit</span>
-              <div class="flex items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                <span>Less</span>
-                <span class="w-2.5 h-2.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"></span>
-                <span class="w-2.5 h-2.5 rounded-sm bg-light-secondary-container dark:bg-dark-primary/25"></span>
-                <span class="w-2.5 h-2.5 rounded-sm bg-light-primary-container/70 dark:bg-dark-primary/50"></span>
-                <span class="w-2.5 h-2.5 rounded-sm bg-light-primary-container dark:bg-dark-primary-container"></span>
-                <span class="w-2.5 h-2.5 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
-                <span>More</span>
-              </div>
-            </div>
-            <div id="heatmap-tooltip" class="crystal-pill pointer-events-none fixed px-2.5 py-1 rounded border border-light-primary dark:border-dark-primary text-label-sm font-mono text-light-on-surface dark:text-dark-on-surface shadow-lg hidden z-50"></div>
-            <div class="overflow-x-auto pb-1">
-              <svg id="contribution-svg" aria-label="Decorative engineering cadence visualization for @Officialbyrohit" class="w-full min-w-[740px] h-28 text-light-on-surface-variant dark:text-dark-on-surface-variant select-none" fill="none" role="img" viewBox="0 0 780 112" xmlns="http://www.w3.org/2000/svg"></svg>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================== -->
-      <!-- 5. EDUCATION, CERTIFICATES & HACKATHONS                             -->
+      <!-- 4. EDUCATION, CERTIFICATES & HACKATHONS                             -->
       <!-- =================================================================== -->
       <section id="experience" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
@@ -894,9 +720,6 @@
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
                 Let's build something extraordinary together.
               </h2>
-              <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-                Open to <strong class="text-light-on-surface dark:text-dark-on-surface">AI/ML learning collaborations</strong>, web &amp; automation builds, and hackathon teams.
-              </p>
             </div>
 
             <div class="flex flex-col gap-gutter-sm">
@@ -991,12 +814,9 @@
     <!-- =================================================================== -->
     <footer class="relative z-10 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/50 crystal-chrome">
       <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
-        <div class="flex items-center gap-gutter-sm text-center md:text-left">
-          <span class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-lg">RK</span>
-          <div class="flex flex-col">
-            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Rohit Kumar</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">B.Tech CSE (AI &amp; ML) · Lovely Professional University</span>
-          </div>
+        <div class="flex flex-col text-center md:text-left">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Rohit Kumar</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">B.Tech CSE (AI &amp; ML) · Lovely Professional University</span>
         </div>
 
         <div class="flex items-center gap-gutter-lg">
@@ -1004,19 +824,9 @@
           <a href="https://www.linkedin.com/in/rohit-kumar-22577135a/" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">LinkedIn</a>
           <a href="mailto:officialbyrohitkumar@gmail.com" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Email</a>
         </div>
-
-        <a href="#home" aria-label="Back to top" class="crystal-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">north</span>
-          <span>Back to top</span>
-        </a>
       </div>
     </footer>
   </div>
-
-  <!-- Floating Frosted Scroll-to-Top Control -->
-  <a id="floating-scroll-top" href="#home" aria-label="Scroll back to top" class="crystal-pill fixed bottom-5 right-5 z-30 inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary opacity-0 pointer-events-none translate-y-2 transition-all duration-surface-enter">
-    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north</span>
-  </a>
 
   <!-- ========================================================================= -->
   <!-- PROJECT LIVE DEMO MODAL                                                   -->

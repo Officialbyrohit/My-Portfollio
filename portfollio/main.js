@@ -2,46 +2,10 @@
  * Rohit Kumar Portfolio — Interactive Client Logic
  */
 document.addEventListener("DOMContentLoaded", () => {
-  const htmlEl = document.documentElement;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------------------------------------------------------------------------
-  // 1. Theme Manager (Olive-Lime Light & Dark Mode with Persistence)
-  // ---------------------------------------------------------------------------
-  const themeBtn = document.getElementById("theme-toggle-btn");
-  const themeIcon = document.getElementById("theme-toggle-icon");
-
-  function syncThemeUI(isDark) {
-    if (!themeBtn || !themeIcon) return;
-    themeIcon.textContent = isDark ? "light_mode" : "dark_mode";
-    themeBtn.setAttribute("aria-pressed", String(isDark));
-    themeBtn.setAttribute("title", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
-    themeBtn.setAttribute("aria-label", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
-  }
-
-  function setTheme(theme) {
-    const isDark = theme === "dark";
-    htmlEl.classList.toggle("dark", isDark);
-    try {
-      localStorage.setItem("rohit-portfolio-theme", isDark ? "dark" : "light");
-    } catch {
-      // Ignore storage failures in restricted contexts
-    }
-    syncThemeUI(isDark);
-  }
-
-  syncThemeUI(htmlEl.classList.contains("dark"));
-
-  if (themeBtn && themeIcon) {
-    themeBtn.addEventListener("click", () => {
-      themeIcon.classList.toggle("rotate-180");
-      const nextTheme = htmlEl.classList.contains("dark") ? "light" : "dark";
-      setTheme(nextTheme);
-    });
-  }
-
-  // ---------------------------------------------------------------------------
-  // 2. Responsive Mobile Navigation Drawer
+  // 1. Responsive Mobile Navigation Drawer
   // ---------------------------------------------------------------------------
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileMenuIcon = document.getElementById("mobile-menu-icon");
@@ -469,60 +433,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------------------------------------------------------------------------
-  // 6. Decorative Activity Cadence Matrix (Visual Tile Grid — Non-Numerical)
-  // ---------------------------------------------------------------------------
-  const svg = document.getElementById("contribution-svg");
-  const tooltip = document.getElementById("heatmap-tooltip");
-
-  if (svg) {
-    const startX = 16;
-    const startY = 20;
-    const cellSize = 10;
-    const colGap = 14.5;
-    const rowGap = 13;
-
-    let seed = 42026;
-    function nextRand() {
-      seed = (seed * 1664525 + 1013904223) % 4294967296;
-      return seed / 4294967296;
-    }
-
-    const fragment = document.createDocumentFragment();
-    const ns = "http://www.w3.org/2000/svg";
-
-    for (let week = 0; week < 52; week++) {
-      const x = startX + week * colGap;
-      for (let day = 0; day < 7; day++) {
-        const r = nextRand();
-        let levelClass = "hm-0";
-        if (r > 0.88) levelClass = "hm-4";
-        else if (r > 0.65) levelClass = "hm-3";
-        else if (r > 0.38) levelClass = "hm-2";
-        else if (r > 0.22) levelClass = "hm-1";
-
-        const rect = document.createElementNS(ns, "rect");
-        rect.setAttribute("x", String(x));
-        rect.setAttribute("y", String(startY + day * rowGap));
-        rect.setAttribute("width", String(cellSize));
-        rect.setAttribute("height", String(cellSize));
-        rect.setAttribute("rx", "2");
-        rect.setAttribute("class", `heatmap-cell ${levelClass}`);
-        fragment.appendChild(rect);
-      }
-    }
-
-    svg.innerHTML = "";
-    svg.appendChild(fragment);
-    if (tooltip) {
-      tooltip.classList.add("hidden");
-    }
-  }
-
-  // ---------------------------------------------------------------------------
-  // 7. Scroll Progress Bar & Accurate Scroll Spy
+  // 6. Scroll Progress Bar & Accurate Scroll Spy
   // ---------------------------------------------------------------------------
   const progressBar = document.getElementById("scroll-progress-bar");
-  const floatingScrollTop = document.getElementById("floating-scroll-top");
   const navLinks = document.querySelectorAll(".nav-link");
   const navSectionIds = new Set(
     Array.from(navLinks)
@@ -540,13 +453,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (progressBar) {
       progressBar.style.width = `${scrolled}%`;
-    }
-
-    if (floatingScrollTop) {
-      const showScrollTop = winScroll > 450;
-      floatingScrollTop.classList.toggle("opacity-0", !showScrollTop);
-      floatingScrollTop.classList.toggle("pointer-events-none", !showScrollTop);
-      floatingScrollTop.classList.toggle("translate-y-2", !showScrollTop);
     }
 
     let currentId = "home";
