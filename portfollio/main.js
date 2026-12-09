@@ -48,308 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---------------------------------------------------------------------------
-  // 3. Interactive Project Filtering
-  // ---------------------------------------------------------------------------
-  const filterButtons = document.querySelectorAll(".project-filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
-
-  const activeFilterClasses = [
-    "bg-light-secondary-container",
-    "dark:bg-dark-secondary-container",
-    "text-light-on-secondary-container",
-    "dark:text-dark-on-secondary-container",
-    "border-light-primary",
-    "dark:border-dark-primary",
-  ];
-
-  const inactiveFilterClasses = [
-    "crystal-pill",
-    "text-light-on-surface-variant",
-    "dark:text-dark-on-surface-variant",
-    "border-light-outline-variant/70",
-    "dark:border-dark-outline-variant/60",
-    "hover:border-light-primary",
-    "dark:hover:border-dark-primary",
-  ];
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => {
-        b.classList.remove(...activeFilterClasses);
-        b.classList.add(...inactiveFilterClasses);
-        b.setAttribute("aria-pressed", "false");
-      });
-
-      btn.classList.remove(...inactiveFilterClasses);
-      btn.classList.add(...activeFilterClasses);
-      btn.setAttribute("aria-pressed", "true");
-
-      const filter = btn.getAttribute("data-filter");
-
-      projectCards.forEach((card) => {
-        const categories = (card.getAttribute("data-category") || "").split(/\s+/);
-        const matches = filter === "all" || categories.includes(filter);
-        card.classList.remove("is-entering");
-
-        if (matches) {
-          card.classList.remove("is-hidden");
-          void card.offsetWidth;
-          card.classList.add("is-entering");
-        } else {
-          card.classList.add("is-hidden");
-        }
-      });
-    });
-  });
-
-  // ---------------------------------------------------------------------------
-  // 4. Credit Risk Interactive Sandbox & Architecture Demo Modal
-  // ---------------------------------------------------------------------------
-  const SANDBOX_DEFAULTS = {
-    income: 80000,
-    score: 760,
-    dti: 20,
-    loan: 20000,
-  };
-
-  const riskIncomeInput = document.getElementById("risk-income");
-  const riskScoreInput = document.getElementById("risk-score");
-  const riskDtiInput = document.getElementById("risk-dti");
-  const riskLoanInput = document.getElementById("risk-loan");
-  const sandboxResetBtn = document.getElementById("sandbox-reset-btn");
-
-  const riskIncomeVal = document.getElementById("risk-income-val");
-  const riskScoreVal = document.getElementById("risk-score-val");
-  const riskDtiVal = document.getElementById("risk-dti-val");
-  const riskLoanVal = document.getElementById("risk-loan-val");
-  const riskClassLabel = document.getElementById("risk-class-label");
-  const riskPercentVal = document.getElementById("risk-percent-val");
-  const riskProgressFill = document.getElementById("risk-progress-fill");
-  const riskAiInsight = document.getElementById("risk-ai-insight");
-
-  function computeCreditHealth(income, score, dti, loan) {
-    const scoreNorm = Math.max(0, Math.min(1, (score - 300) / 550));
-    const dtiNorm = Math.max(0, Math.min(1, 1 - dti / 65));
-    const ltiNorm = Math.max(0, Math.min(1, 1 - loan / Math.max(income, 1)));
-
-    // Weighted model calibrated to sample defaults ($80k, 760 FICO, 20% DTI, $20k loan) -> 84% (LOW RISK – APPROVED)
-    const rawScore = 28 + 37 * scoreNorm + 19 * dtiNorm + 16 * ltiNorm;
-    const percent = Math.max(12, Math.min(98, Math.round(rawScore)));
-
-    let tier = "MEDIUM RISK – REVIEW";
-    let textClass = "text-amber-400";
-    let barClass = "bg-amber-500";
-    let insight = `Gemini AI Insight: Moderate credit profile (FICO ${score}, DTI ${dti}%). Recommend manual review for $${loan.toLocaleString()} loan request.`;
-
-    if (percent >= 75) {
-      tier = "LOW RISK – APPROVED";
-      textClass = "text-dark-primary";
-      barClass = "bg-dark-primary";
-      insight = `Gemini AI Insight: Strong FICO profile (${score}) and low DTI ratio (${dti}%) support automated approval for $${loan.toLocaleString()} requested loan.`;
-    } else if (percent < 55) {
-      tier = "HIGH RISK – DECLINED";
-      textClass = "text-rose-400";
-      barClass = "bg-rose-500";
-      insight = `Gemini AI Insight: Elevated credit exposure (DTI ${dti}%, FICO ${score}). Recommend debt reduction or lower requested loan below $${loan.toLocaleString()}.`;
-    }
-
-    return { income, score, dti, loan, percent, tier, textClass, barClass, insight };
-  }
-
-  let latestCreditState = computeCreditHealth(
-    SANDBOX_DEFAULTS.income,
-    SANDBOX_DEFAULTS.score,
-    SANDBOX_DEFAULTS.dti,
-    SANDBOX_DEFAULTS.loan
-  );
-
-  function renderCreditSandbox() {
-    if (!riskIncomeInput || !riskScoreInput || !riskDtiInput || !riskLoanInput) return;
-
-    const income = Number(riskIncomeInput.value) || SANDBOX_DEFAULTS.income;
-    const score = Number(riskScoreInput.value) || SANDBOX_DEFAULTS.score;
-    const dti = Number(riskDtiInput.value) || SANDBOX_DEFAULTS.dti;
-    const loan = Number(riskLoanInput.value) || SANDBOX_DEFAULTS.loan;
-
-    latestCreditState = computeCreditHealth(income, score, dti, loan);
-
-    if (riskIncomeVal) riskIncomeVal.textContent = `$${income.toLocaleString()}`;
-    if (riskScoreVal) riskScoreVal.textContent = String(score);
-    if (riskDtiVal) riskDtiVal.textContent = `${dti}%`;
-    if (riskLoanVal) riskLoanVal.textContent = `$${loan.toLocaleString()}`;
-
-    if (riskPercentVal) riskPercentVal.textContent = `${latestCreditState.percent}%`;
-    if (riskClassLabel) {
-      riskClassLabel.textContent = latestCreditState.tier;
-      riskClassLabel.className = `font-mono text-title-md font-semibold ${latestCreditState.textClass}`;
-    }
-    if (riskProgressFill) {
-      riskProgressFill.style.width = `${latestCreditState.percent}%`;
-      riskProgressFill.className = `h-full transition-all duration-150 ${latestCreditState.barClass}`;
-    }
-    if (riskAiInsight) {
-      riskAiInsight.textContent = latestCreditState.insight;
-    }
-  }
-
-  [riskIncomeInput, riskScoreInput, riskDtiInput, riskLoanInput].forEach((input) => {
-    if (input) input.addEventListener("input", renderCreditSandbox);
-  });
-
-  if (sandboxResetBtn) {
-    sandboxResetBtn.addEventListener("click", () => {
-      if (riskIncomeInput) riskIncomeInput.value = String(SANDBOX_DEFAULTS.income);
-      if (riskScoreInput) riskScoreInput.value = String(SANDBOX_DEFAULTS.score);
-      if (riskDtiInput) riskDtiInput.value = String(SANDBOX_DEFAULTS.dti);
-      if (riskLoanInput) riskLoanInput.value = String(SANDBOX_DEFAULTS.loan);
-      renderCreditSandbox();
-    });
-  }
-
-  renderCreditSandbox();
-
-  function getCreditDemoData() {
-    const s = latestCreditState;
-    return {
-      badge: "AI/ML · Apr 2026",
-      title: "Explainable Credit Risk Modeling System",
-      subtitle: "AI-powered credit risk analysis application using Gemini AI for explainable predictions and transparent decision breakdowns.",
-      github: "https://github.com/Officialbyrohit",
-      metrics: [
-        { label: "Credit Score (FICO)", value: String(s.score) },
-        { label: "Assessment Score", value: `${s.percent}%` },
-        { label: "Risk Verdict", value: s.tier },
-      ],
-      pipeline: [
-        "1. Applicant Parameter Intake (Income, Credit Score, DTI %, Loan Amount)",
-        "2. Credit Health & Debt-to-Income Feature Evaluation",
-        "3. Gemini AI Explainability Rationale Generation",
-        "4. Interactive, User-Friendly Risk Verdict & Result Presentation",
-      ],
-      samplePrompt: `Analyze applicant: Income $${s.income.toLocaleString()} | Credit Score ${s.score} | DTI ${s.dti}% | Loan $${s.loan.toLocaleString()}`,
-      sampleOutput: `VERDICT: ${s.tier} (${s.percent}%)\n${s.insight}`,
-    };
-  }
-
-  const projectDemos = {
-    creditrisk: getCreditDemoData,
-  };
-
-  const demoModal = document.getElementById("demo-modal");
-  const demoBackdrop = document.getElementById("demo-modal-backdrop");
-  const demoCloseBtn = document.getElementById("demo-modal-close");
-  const demoBadge = document.getElementById("demo-modal-badge");
-  const demoTitle = document.getElementById("demo-modal-title");
-  const demoSubtitle = document.getElementById("demo-modal-subtitle");
-  const demoMetrics = document.getElementById("demo-modal-metrics");
-  const demoPipeline = document.getElementById("demo-modal-pipeline");
-  const demoPreview = document.getElementById("demo-modal-preview");
-  const demoRunBtn = document.getElementById("demo-modal-run");
-  const demoGithubLink = document.getElementById("demo-modal-github");
-
-  let activeDemoKey = null;
-  let lastDemoTrigger = null;
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  function resolveDemoData(key) {
-    const entry = projectDemos[key];
-    return typeof entry === "function" ? entry() : entry;
-  }
-
-  function openDemoModal(projectKey, triggerEl) {
-    const data = resolveDemoData(projectKey);
-    if (!data || !demoModal) return;
-
-    activeDemoKey = projectKey;
-    lastDemoTrigger = triggerEl || document.activeElement;
-    demoBadge.textContent = data.badge;
-    demoTitle.textContent = data.title;
-    demoSubtitle.textContent = data.subtitle;
-    demoGithubLink.href = data.github;
-
-    demoMetrics.innerHTML = data.metrics
-      .map(
-        (m) => `
-      <div class="crystal-well p-gutter-sm rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55">
-        <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(m.label)}</span>
-        <span class="font-mono text-title-md text-light-primary dark:text-dark-primary">${escapeHtml(m.value)}</span>
-      </div>`
-      )
-      .join("");
-
-    demoPipeline.innerHTML = data.pipeline
-      .map(
-        (step) =>
-          `<li class="crystal-well px-gutter-md py-gutter-xs rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(step)}</li>`
-      )
-      .join("");
-
-    demoPreview.innerHTML = `
-      <div class="text-dark-outline mb-1">// Input Query / Parameters</div>
-      <div class="text-dark-on-surface mb-3">&gt; ${escapeHtml(data.samplePrompt)}</div>
-      <div class="text-dark-primary font-semibold">Click "Simulate Trace" to run Gemini AI prediction rationale.</div>
-    `;
-
-    demoModal.classList.remove("hidden");
-    document.body.classList.add("overflow-hidden");
-    demoCloseBtn.focus();
-  }
-
-  function closeDemoModal() {
-    if (!demoModal) return;
-    demoModal.classList.add("hidden");
-    document.body.classList.remove("overflow-hidden");
-    activeDemoKey = null;
-    if (lastDemoTrigger && typeof lastDemoTrigger.focus === "function") {
-      lastDemoTrigger.focus();
-      lastDemoTrigger = null;
-    }
-  }
-
-  document.querySelectorAll(".demo-trigger").forEach((trigger) => {
-    trigger.addEventListener("click", (e) => {
-      e.preventDefault();
-      const key = trigger.getAttribute("data-project");
-      openDemoModal(key, trigger);
-    });
-  });
-
-  if (demoRunBtn) {
-    demoRunBtn.addEventListener("click", () => {
-      if (!activeDemoKey) return;
-      renderCreditSandbox();
-      const data = resolveDemoData(activeDemoKey);
-      demoRunBtn.disabled = true;
-      demoPreview.innerHTML = `
-        <div class="text-dark-outline mb-1">// Input Query / Parameters</div>
-        <div class="text-dark-on-surface mb-3">&gt; ${escapeHtml(data.samplePrompt)}</div>
-        <div class="text-dark-secondary animate-pulse">Running Gemini AI explainability trace...</div>
-      `;
-      setTimeout(() => {
-        demoPreview.innerHTML = `
-          <div class="text-dark-outline mb-1">// Input Query / Parameters</div>
-          <div class="text-dark-on-surface mb-3">&gt; ${escapeHtml(data.samplePrompt)}</div>
-          <div class="text-dark-outline mb-1">// Output Trace [200 OK]</div>
-          <pre class="whitespace-pre-wrap text-dark-primary font-mono text-label-sm leading-relaxed">${escapeHtml(data.sampleOutput)}</pre>
-        `;
-        demoRunBtn.disabled = false;
-      }, 350);
-    });
-  }
-
-  if (demoCloseBtn) demoCloseBtn.addEventListener("click", closeDemoModal);
-  if (demoBackdrop) demoBackdrop.addEventListener("click", closeDemoModal);
-
-  // ---------------------------------------------------------------------------
-  // 5. Resume Preview, Print PDF & Download Modal
+  // 2. Resume Preview, Print PDF & Download Modal
   // ---------------------------------------------------------------------------
   const resumeModal = document.getElementById("resume-modal");
   const resumeBackdrop = document.getElementById("resume-modal-backdrop");
@@ -362,9 +61,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!resumeModal) return;
     lastResumeTrigger = triggerEl || document.activeElement;
     setMobileMenu(false);
+    const sheet = document.getElementById("resume-sheet");
+    if (sheet) sheet.scrollTop = 0;
     resumeModal.classList.remove("hidden");
     document.body.classList.add("overflow-hidden");
-    resumeCloseBtn.focus();
+    if (resumeCloseBtn) resumeCloseBtn.focus();
   }
 
   function closeResumeModal() {
@@ -401,12 +102,37 @@ document.addEventListener("DOMContentLoaded", () => {
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Rohit_Kumar_Resume</title>
 <style>
-  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 24px; color: #181D12; line-height: 1.55; }
-  h1, h2, h3 { margin: 0 0 6px; }
-  hr { border: none; border-top: 1px solid #C1CAB0; margin: 16px 0; }
-  ul { padding-left: 20px; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 820px; margin: 36px auto; padding: 0 24px; color: #161914; background: #ffffff; line-height: 1.55; }
+  h1 { font-size: 24px; font-weight: 700; margin: 0 0 4px; color: #161914; }
+  h2 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #416900; margin: 0 0 6px; }
+  p { margin: 0; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  strong { font-weight: 600; color: #161914; }
+  .space-y-gutter-lg > section + section { margin-top: 20px; }
+  .space-y-gutter-xs > div + div { margin-top: 6px; }
+  .space-y-0\\.5 > div + div { margin-top: 2px; }
+  .flex { display: flex; gap: 8px; }
+  .flex-col { flex-direction: column; }
+  .flex-wrap { flex-wrap: wrap; }
+  .justify-between { justify-content: space-between; }
+  .border-b { border-bottom: 1px solid #c5cbbf; }
+  .pb-gutter-md { padding-bottom: 14px; }
+  .mt-1 { margin-top: 4px; }
+  .mb-gutter-xs { margin-bottom: 6px; }
+  .font-semibold { font-weight: 600; }
+  .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  .text-light-on-surface-variant { color: #42463e; }
+  @media (min-width: 640px) {
+    .sm\\:flex-row { flex-direction: row; }
+    .sm\\:items-end { align-items: flex-end; }
+    .sm\\:text-right { text-align: right; }
+  }
+  @media print { body { margin: 0; padding: 12px; } }
 </style>
 </head>
 <body>${sheet.innerHTML}</body>
@@ -423,12 +149,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Close active modal or mobile drawer on Escape
+  // Keyboard navigation: Escape dismissal and Tab focus trap for Resume modal
   document.addEventListener("keydown", (e) => {
+    const resumeOpen = resumeModal && !resumeModal.classList.contains("hidden");
     if (e.key === "Escape") {
-      if (demoModal && !demoModal.classList.contains("hidden")) closeDemoModal();
-      if (resumeModal && !resumeModal.classList.contains("hidden")) closeResumeModal();
+      if (resumeOpen) closeResumeModal();
       if (mobileNavDrawer && !mobileNavDrawer.classList.contains("hidden")) setMobileMenu(false);
+      return;
+    }
+
+    if (e.key === "Tab" && resumeOpen) {
+      const focusable = Array.from(
+        resumeModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !resumeModal.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !resumeModal.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -587,10 +331,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const submitText = document.getElementById("submit-text");
   const successAlert = document.getElementById("contact-success-alert");
   const successText = document.getElementById("contact-success-text");
+  const gmailComposeLink = document.getElementById("gmail-compose-link");
   const dismissAlertBtn = document.getElementById("dismiss-alert-btn");
+  let alertTimer = null;
 
   if (dismissAlertBtn && successAlert) {
     dismissAlertBtn.addEventListener("click", () => {
+      if (alertTimer) clearTimeout(alertTimer);
       successAlert.classList.add("hidden");
     });
   }
@@ -623,7 +370,12 @@ document.addEventListener("DOMContentLoaded", () => {
         .filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""))
         .join("\n");
 
-      const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const encodedSubject = encodeURIComponent(subject);
+      const encodedBody = encodeURIComponent(body);
+      const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodedSubject}&body=${encodedBody}`;
+      if (gmailComposeLink) {
+        gmailComposeLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TARGET_EMAIL)}&su=${encodedSubject}&body=${encodedBody}`;
+      }
       window.location.href = mailtoHref;
 
       setTimeout(() => {
@@ -637,6 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
             : `Email draft prepared for ${TARGET_EMAIL}.`;
         }
         successAlert.classList.remove("hidden");
+        contactForm.reset();
 
         setTimeout(() => {
           submitIcon.textContent = "send";
@@ -644,9 +397,10 @@ document.addEventListener("DOMContentLoaded", () => {
           submitBtn.disabled = false;
         }, 1600);
 
-        setTimeout(() => {
+        if (alertTimer) clearTimeout(alertTimer);
+        alertTimer = setTimeout(() => {
           successAlert.classList.add("hidden");
-        }, 8000);
+        }, 12000);
       }, 350);
     });
   }

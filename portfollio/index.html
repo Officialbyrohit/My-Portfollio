@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0D0A" />
   <meta name="description" content="Portfolio of Rohit Kumar — AI/ML Engineering Student pursuing B.Tech CSE (AI &amp; ML) at Lovely Professional University." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rohit Kumar — AI/ML Engineering Student" />
+  <meta property="og:description" content="B.Tech CSE (AI &amp; ML) student at Lovely Professional University. Exploring explainable AI systems, Python, C/C++, JavaScript, mySQL, Figma, and n8n workflows." />
   <title>Rohit Kumar — AI/ML Engineering Student</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310150A'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%2384CC16' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%239EE939'%3ERK%3C/text%3E%3C/svg%3E" />
 
@@ -137,7 +141,7 @@
 
     <!-- Top Navigation -->
     <header class="sticky top-0 z-40 crystal-chrome border-b border-light-outline-variant/60 dark:border-dark-outline-variant/50">
-      <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <div class="w-full max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-10 h-20 flex items-center justify-between gap-gutter-lg">
         <a href="#home" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded">
           <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Rohit Kumar</span>
         </a>
@@ -179,9 +183,12 @@
           <span>Contact</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-outline">05</span>
         </a>
         <div class="pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center gap-gutter-sm">
-          <a href="#resume" class="resume-trigger flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+          <a href="#resume" class="resume-trigger crystal-pill flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
-            <span>Open Resume</span>
+            <span>View Resume</span>
+          </a>
+          <a href="#contact" class="mobile-nav-link flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span>Hire Me</span>
           </a>
         </div>
       </nav>
@@ -191,54 +198,52 @@
       <!-- =================================================================== -->
       <!-- 1. HERO SECTION                                                     -->
       <!-- =================================================================== -->
-      <section id="home" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin pt-section pb-gutter-xl">
-        <div class="max-w-3xl flex flex-col items-start gap-gutter-lg">
-          <h1 class="font-display text-display-lg-mobile md:text-[42px] md:leading-[48px] lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-            Building intelligent systems &amp; thoughtful <span class="text-light-primary dark:text-dark-primary">software.</span>
-          </h1>
+      <section id="home" class="hero-viewport w-full max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-10 py-gutter-xl md:py-12 flex flex-col justify-center">
+        <div class="flex flex-col justify-center gap-gutter-xl">
+          <div class="flex flex-col items-start gap-gutter-lg max-w-4xl">
+            <h1 class="font-display text-display-lg-mobile md:text-[46px] md:leading-[52px] lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Building intelligent systems &amp; thoughtful <span class="text-light-primary dark:text-dark-primary">software.</span>
+            </h1>
 
-          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
-            I'm Rohit Kumar, an AI/ML Engineering student pursuing B.Tech CSE (AI &amp; ML) at Lovely Professional University. Passionate about machine learning, software development, and building intelligent web applications.
-          </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#projects" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_20px_-6px_rgba(132,204,22,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+                <span>Explore Projects</span>
+              </a>
 
-          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-            <a href="#projects" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_20px_-6px_rgba(132,204,22,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
-              <span>Explore Projects</span>
-            </a>
+              <a href="#resume" class="resume-trigger crystal-pill inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+                <span>View Resume</span>
+              </a>
+            </div>
+          </div>
 
-            <a href="#resume" class="resume-trigger crystal-pill inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
-              <span>View Resume</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Metrics Bar (crystal glass prism strip) -->
-        <div class="mt-section crystal-surface glass-interactive rounded-lg border grid grid-cols-2 md:grid-cols-4">
-          <div class="p-gutter-lg flex flex-col items-center text-center gap-gutter-xs border-b border-r md:border-b-0 border-light-outline-variant/45 dark:border-dark-outline-variant/50">
-            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
-              <span class="counter" data-target="8.11" data-decimals="2">8.11</span><span class="text-light-primary dark:text-dark-primary">/10</span>
-            </span>
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">B.Tech CGPA · LPU</span>
-          </div>
-          <div class="p-gutter-lg flex flex-col items-center text-center gap-gutter-xs border-b md:border-b-0 md:border-r border-light-outline-variant/45 dark:border-dark-outline-variant/50">
-            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
-              <span class="counter" data-target="6">6</span>
-            </span>
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verified Course Certificates</span>
-          </div>
-          <div class="p-gutter-lg flex flex-col items-center text-center gap-gutter-xs border-r border-light-outline-variant/45 dark:border-dark-outline-variant/50">
-            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
-              <span class="counter" data-target="4">4</span>
-            </span>
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hackathons &amp; Workshops</span>
-          </div>
-          <div class="p-gutter-lg flex flex-col items-center text-center gap-gutter-xs">
-            <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
-              <span class="counter" data-target="95.26" data-decimals="2">95.26</span><span class="text-light-primary dark:text-dark-primary">%</span>
-            </span>
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CS105 Python Score</span>
+          <!-- Metrics Bar (crystal glass prism strip) -->
+          <div class="crystal-surface glass-interactive rounded-lg border grid grid-cols-2 md:grid-cols-4">
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col items-center text-center gap-gutter-xs border-b border-r md:border-b-0 border-light-outline-variant/45 dark:border-dark-outline-variant/50">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                <span class="counter" data-target="8.11" data-decimals="2">8.11</span><span class="text-light-primary dark:text-dark-primary">/10</span>
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">B.Tech CGPA · LPU</span>
+            </div>
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col items-center text-center gap-gutter-xs border-b md:border-b-0 md:border-r border-light-outline-variant/45 dark:border-dark-outline-variant/50">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                <span class="counter" data-target="6">6</span>
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verified Course Certificates</span>
+            </div>
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col items-center text-center gap-gutter-xs border-r border-light-outline-variant/45 dark:border-dark-outline-variant/50">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                <span class="counter" data-target="4">4</span>
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hackathons &amp; Workshops</span>
+            </div>
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col items-center text-center gap-gutter-xs">
+              <span class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                <span class="counter" data-target="95.26" data-decimals="2">95.26</span><span class="text-light-primary dark:text-dark-primary">%</span>
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CS105 Python Score</span>
+            </div>
           </div>
         </div>
       </section>
@@ -246,34 +251,34 @@
       <!-- =================================================================== -->
       <!-- 2. ABOUT & CORE CAPABILITIES                                        -->
       <!-- =================================================================== -->
-      <section id="about" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up active">
+      <section id="about" class="section-viewport flex flex-col justify-center w-full max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-10 py-gutter-xl md:py-12 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up active">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
           <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">About Me</span>
+            <span class="font-label text-label-lg md:text-title-md font-semibold text-light-primary dark:text-dark-primary uppercase tracking-wider">About Me</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
               Combining applied AI with structured software foundations.
             </h2>
           </div>
           <div class="lg:col-span-7 flex flex-col gap-gutter-md">
             <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              As a B.Tech CSE (AI &amp; ML) student at Lovely Professional University, I focus on combining foundational programming in Python, C, and C++ with modern web interfaces, mySQL, n8n workflows, and explainable AI systems.
+              I'm Rohit Kumar, a B.Tech CSE (AI &amp; ML) student at Lovely Professional University passionate about machine learning, software development, and intelligent web applications. I focus on pairing core programming in Python, C, C++, and JavaScript with clean HTML/CSS interfaces, mySQL, Figma, n8n workflows, and Gemini AI explainable systems.
             </p>
             <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
-              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">Python</span>
-              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">C &amp; C++</span>
-              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">JavaScript</span>
-              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">HTML &amp; CSS</span>
-              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">mySQL</span>
-              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">Figma</span>
-              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">n8n</span>
-              <span class="crystal-pill font-label text-label-sm px-gutter-md py-gutter-xs rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">Logical Thinking</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-1 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">Python</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-1 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">C &amp; C++</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-1 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">JavaScript</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-1 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">HTML &amp; CSS</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-1 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">mySQL</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-1 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">Figma</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-1 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">n8n</span>
+              <span class="crystal-pill font-label text-label-sm px-gutter-md py-1 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/60">Logical Thinking</span>
             </div>
           </div>
         </div>
 
         <!-- 4-Column Capability & Stack Grid -->
         <div id="skills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
-          <article class="crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+          <article class="crystal-surface glass-interactive h-full min-h-[175px] flex flex-col justify-between gap-gutter-md p-gutter-lg md:p-gutter-xl rounded-lg border">
             <div class="flex flex-col gap-gutter-md">
               <header class="flex items-center justify-between gap-gutter-sm">
                 <span class="crystal-pill w-11 h-11 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
@@ -282,14 +287,12 @@
               </header>
               <div class="flex flex-col gap-gutter-xs">
                 <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Languages</h3>
-                <div class="w-8 h-px bg-light-outline-variant dark:bg-dark-outline-variant my-gutter-xs"></div>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Structured programming fundamentals across procedural, object-oriented, and scripting languages.</p>
               </div>
             </div>
             <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Python · C · C++ · JavaScript</span>
           </article>
 
-          <article class="crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+          <article class="crystal-surface glass-interactive h-full min-h-[175px] flex flex-col justify-between gap-gutter-md p-gutter-lg md:p-gutter-xl rounded-lg border">
             <div class="flex flex-col gap-gutter-md">
               <header class="flex items-center justify-between gap-gutter-sm">
                 <span class="crystal-pill w-11 h-11 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
@@ -298,14 +301,12 @@
               </header>
               <div class="flex flex-col gap-gutter-xs">
                 <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Web Development</h3>
-                <div class="w-8 h-px bg-light-outline-variant dark:bg-dark-outline-variant my-gutter-xs"></div>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Semantic page layouts and user-friendly frontend interfaces for interactive AI applications.</p>
               </div>
             </div>
             <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">HTML · CSS · JavaScript</span>
           </article>
 
-          <article class="crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+          <article class="crystal-surface glass-interactive h-full min-h-[175px] flex flex-col justify-between gap-gutter-md p-gutter-lg md:p-gutter-xl rounded-lg border">
             <div class="flex flex-col gap-gutter-md">
               <header class="flex items-center justify-between gap-gutter-sm">
                 <span class="crystal-pill w-11 h-11 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
@@ -314,14 +315,12 @@
               </header>
               <div class="flex flex-col gap-gutter-xs">
                 <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Tools &amp; Databases</h3>
-                <div class="w-8 h-px bg-light-outline-variant dark:bg-dark-outline-variant my-gutter-xs"></div>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Relational databases, UI/UX wireframing in Figma, and workflow automation with n8n.</p>
               </div>
             </div>
             <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">mySQL · Figma · n8n</span>
           </article>
 
-          <article class="crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
+          <article class="crystal-surface glass-interactive h-full min-h-[175px] flex flex-col justify-between gap-gutter-md p-gutter-lg md:p-gutter-xl rounded-lg border">
             <div class="flex flex-col gap-gutter-md">
               <header class="flex items-center justify-between gap-gutter-sm">
                 <span class="crystal-pill w-11 h-11 rounded-md border border-light-outline-variant/60 dark:border-dark-outline-variant/50 inline-flex items-center justify-center">
@@ -330,8 +329,6 @@
               </header>
               <div class="flex flex-col gap-gutter-xs">
                 <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Core Skills</h3>
-                <div class="w-8 h-px bg-light-outline-variant dark:bg-dark-outline-variant my-gutter-xs"></div>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Structured analytical reasoning applied across algorithm design, ideation, and debugging.</p>
               </div>
             </div>
             <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Problem Solving · Logical Thinking</span>
@@ -342,26 +339,20 @@
       <!-- =================================================================== -->
       <!-- 3. SELECTED PROJECTS SECTION                                        -->
       <!-- =================================================================== -->
-      <section id="projects" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
+      <section id="projects" class="section-viewport flex flex-col justify-center w-full max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-10 py-gutter-xl md:py-12 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Featured Work</span>
+            <span class="font-label text-label-lg md:text-title-md font-semibold text-light-primary dark:text-dark-primary uppercase tracking-wider">Featured Work</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Engineering Project</h2>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-gutter-sm">
-            <span class="crystal-pill inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full border border-light-primary/60 dark:border-dark-primary/60 font-mono text-label-sm text-light-primary dark:text-dark-primary">
-              <span>Gemini AI · Explainable ML · Apr 2026</span>
-            </span>
           </div>
         </div>
 
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <div id="projects-grid" class="grid grid-cols-1 gap-gutter-lg">
           <!-- Project 1: Explainable Credit Risk Modeling System -->
-          <article data-category="aiml" class="project-card crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
-            <div class="flex flex-col gap-gutter-md">
-              <button type="button" data-project="creditrisk" aria-label="Open interactive Explainable Credit Risk Modeling System demo" class="demo-trigger group relative aspect-video w-full overflow-hidden rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-dark-surface shadow-inner text-left cursor-pointer">
-                <svg viewBox="0 0 640 360" class="w-full h-full transition-transform duration-surface-enter group-hover:scale-[1.02]" role="img" aria-label="Explainable Credit Risk Modeling System architecture preview">
+          <article data-category="aiml" class="project-card crystal-surface glass-interactive grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center p-gutter-lg md:p-gutter-xl rounded-lg border">
+            <div class="lg:col-span-6">
+              <div class="relative aspect-video w-full overflow-hidden rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-dark-surface shadow-inner">
+                <svg viewBox="0 0 640 360" class="w-full h-full" role="img" aria-label="Explainable Credit Risk Modeling System architecture preview">
                   <rect width="640" height="360" fill="#0D100C" />
                   <defs>
                     <pattern id="grid-cr" width="32" height="32" patternUnits="userSpaceOnUse">
@@ -405,142 +396,67 @@
                   <text x="48" y="294" fill="#9EE939" font-family="Spline Sans Mono, monospace" font-size="11">SAMPLE: LOW RISK – APPROVED · CREDIT SCORE 84%</text>
                   <text x="48" y="314" fill="#8B9184" font-family="Spline Sans Mono, monospace" font-size="11">AI-ASSISTED IDEATION · IMPLEMENTATION · DEBUGGING</text>
                 </svg>
-                <span class="crystal-pill pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-dark-outline-variant/80 text-dark-on-surface font-label text-label-sm opacity-85 group-hover:opacity-100 group-hover:border-dark-primary transition-all">
-                  <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">play_circle</span>
-                  <span>Interactive Trace</span>
-                </span>
-              </button>
-              <header class="flex items-start justify-between gap-gutter-sm">
-                <div class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Gemini AI · Python · HTML · CSS · JavaScript</span>
-                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Explainable Credit Risk Modeling System</h3>
-                </div>
-                <span class="shrink-0 font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Apr 2026</span>
-              </header>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                AI-powered credit risk analysis application using Gemini AI for explainable predictions, built with an interactive, user-friendly interface for presenting risk analysis and results.
-              </p>
-              <ul class="space-y-1 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
-                <li>Gemini AI explainability for transparent risk factors and reasoning</li>
-                <li>Interactive frontend for presenting credit risk analysis and results</li>
-                <li>Built using AI-assisted workflows for ideation, implementation, and debugging</li>
-              </ul>
-              <div class="crystal-well grid grid-cols-3 gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-center">
-                <div>
-                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Explainability</span>
-                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface">Gemini AI</span>
-                </div>
-                <div>
-                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample Score</span>
-                  <span class="font-mono text-label-lg text-light-primary dark:text-dark-primary tabular-nums">84%</span>
-                </div>
-                <div>
-                  <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verdict</span>
-                  <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface">LOW RISK</span>
-                </div>
               </div>
             </div>
-            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
-              <a href="#demo-creditrisk" data-project="creditrisk" class="demo-trigger inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:opacity-80 transition-opacity duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
-                <span>Live Demo</span>
-              </a>
-              <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                <span>Inspect Source</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
-              </a>
-            </footer>
+
+            <div class="lg:col-span-6 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                      <span class="crystal-pill font-label text-label-sm px-2.5 py-0.5 rounded-full border border-light-primary/45 dark:border-dark-primary/45 text-light-primary dark:text-dark-primary">Gemini AI</span>
+                      <span class="crystal-pill font-label text-label-sm px-2.5 py-0.5 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface">Python</span>
+                      <span class="crystal-pill font-label text-label-sm px-2.5 py-0.5 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface">HTML</span>
+                      <span class="crystal-pill font-label text-label-sm px-2.5 py-0.5 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface">CSS</span>
+                      <span class="crystal-pill font-label text-label-sm px-2.5 py-0.5 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface">JavaScript</span>
+                    </div>
+                    <h3 class="font-headline text-title-lg md:text-headline-md text-light-on-surface dark:text-dark-on-surface">Explainable Credit Risk Modeling System</h3>
+                  </div>
+                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-full border border-light-primary/60 dark:border-dark-primary/60 text-light-primary dark:text-dark-primary">Apr 2026</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  AI-powered credit risk analysis application using Gemini AI for explainable predictions, built with an interactive, user-friendly interface for presenting risk analysis and results.
+                </p>
+                <ul class="space-y-1 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+                  <li>Gemini AI explainability for transparent risk factors and reasoning</li>
+                  <li>Interactive frontend for presenting credit risk analysis and results</li>
+                  <li>Built using AI-assisted workflows for ideation, implementation, and debugging</li>
+                </ul>
+                <div class="crystal-well grid grid-cols-3 gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-center">
+                  <div>
+                    <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Explainability</span>
+                    <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface">Gemini AI</span>
+                  </div>
+                  <div>
+                    <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample Score</span>
+                    <span class="font-mono text-label-lg text-light-primary dark:text-dark-primary tabular-nums">84%</span>
+                  </div>
+                  <div>
+                    <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verdict</span>
+                    <span class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface">LOW RISK</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <a href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                  <span>View Source</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </div>
           </article>
-
-          <!-- Interactive Live Credit Risk Sandbox -->
-          <div class="crystal-surface glass-interactive h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border">
-            <div class="flex flex-col gap-gutter-md">
-              <header class="flex items-start justify-between gap-gutter-sm">
-                <div class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Interactive Sandbox</span>
-                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Live Credit Risk Simulator</h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    Adjust applicant income, credit score, DTI ratio, and loan amount to test classification and Gemini AI rationale.
-                  </p>
-                </div>
-                <button id="sandbox-reset-btn" type="button" class="crystal-pill shrink-0 px-gutter-md py-1 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors">
-                  Reset
-                </button>
-              </header>
-
-              <div class="flex flex-col gap-gutter-sm">
-                <div class="crystal-well p-gutter-sm rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55">
-                  <div class="flex justify-between font-label text-label-sm mb-1">
-                    <label for="risk-income" class="text-light-on-surface dark:text-dark-on-surface">Annual Income ($)</label>
-                    <span id="risk-income-val" class="font-mono text-light-primary dark:text-dark-primary">$80,000</span>
-                  </div>
-                  <input id="risk-income" type="range" min="20000" max="200000" step="5000" value="80000" class="w-full cursor-pointer" />
-                </div>
-
-                <div class="crystal-well p-gutter-sm rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55">
-                  <div class="flex justify-between font-label text-label-sm mb-1">
-                    <label for="risk-score" class="text-light-on-surface dark:text-dark-on-surface">Credit Score (FICO)</label>
-                    <span id="risk-score-val" class="font-mono text-light-primary dark:text-dark-primary">760</span>
-                  </div>
-                  <input id="risk-score" type="range" min="300" max="850" step="5" value="760" class="w-full cursor-pointer" />
-                </div>
-
-                <div class="crystal-well p-gutter-sm rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55">
-                  <div class="flex justify-between font-label text-label-sm mb-1">
-                    <label for="risk-dti" class="text-light-on-surface dark:text-dark-on-surface">Debt-to-Income (DTI %)</label>
-                    <span id="risk-dti-val" class="font-mono text-light-primary dark:text-dark-primary">20%</span>
-                  </div>
-                  <input id="risk-dti" type="range" min="5" max="65" step="1" value="20" class="w-full cursor-pointer" />
-                </div>
-
-                <div class="crystal-well p-gutter-sm rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55">
-                  <div class="flex justify-between font-label text-label-sm mb-1">
-                    <label for="risk-loan" class="text-light-on-surface dark:text-dark-on-surface">Requested Loan ($)</label>
-                    <span id="risk-loan-val" class="font-mono text-light-primary dark:text-dark-primary">$20,000</span>
-                  </div>
-                  <input id="risk-loan" type="range" min="5000" max="150000" step="2500" value="20000" class="w-full cursor-pointer" />
-                </div>
-              </div>
-            </div>
-
-            <div class="rounded-lg bg-dark-surface/95 border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <div>
-                  <span class="block font-mono text-label-sm text-dark-outline">RISK CLASSIFICATION</span>
-                  <span id="risk-class-label" class="font-mono text-title-md text-dark-primary font-semibold">LOW RISK – APPROVED</span>
-                </div>
-                <div class="text-right">
-                  <span class="block font-mono text-label-sm text-dark-outline">ASSESSMENT SCORE</span>
-                  <span id="risk-percent-val" class="font-mono text-headline-md text-dark-primary font-bold tabular-nums">84%</span>
-                </div>
-              </div>
-              <div class="w-full h-2 rounded-full bg-dark-surface-container-high overflow-hidden">
-                <div id="risk-progress-fill" class="h-full bg-dark-primary transition-all duration-150" style="width: 84%;"></div>
-              </div>
-              <p id="risk-ai-insight" class="font-mono text-label-sm text-dark-on-surface-variant leading-relaxed">
-                Gemini AI Insight: Strong FICO profile (760) and low DTI ratio (20%) support automated approval for $20,000 requested loan.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
       <!-- =================================================================== -->
       <!-- 4. EDUCATION, CERTIFICATES & HACKATHONS                             -->
       <!-- =================================================================== -->
-      <section id="experience" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
-          <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Academic Background</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-              Education &amp; Credentials
-            </h2>
-          </div>
-          <div class="lg:col-span-7">
-            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Academic progression from Siwan, Bihar to B.Tech CSE (AI &amp; ML) at Lovely Professional University, supported by verified programming courses, hackathons, and technical workshops.
-            </p>
-          </div>
+      <section id="experience" class="section-viewport flex flex-col justify-center w-full max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-10 py-gutter-xl md:py-12 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
+        <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+          <span class="font-label text-label-lg md:text-title-md font-semibold text-light-primary dark:text-dark-primary uppercase tracking-wider">Academic Background</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Education &amp; Credentials
+          </h2>
         </div>
 
         <div id="education" class="flex flex-col gap-gutter-md mb-gutter-xl">
@@ -548,9 +464,9 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
               <div class="flex flex-wrap items-center gap-gutter-sm">
                 <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">B.Tech CSE (AI &amp; ML)</h3>
-                <span class="font-label text-label-sm px-gutter-md py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">CGPA: 8.11</span>
+                <span class="crystal-pill font-label text-label-sm px-gutter-md py-0.5 rounded-full text-light-primary dark:text-dark-primary border border-light-primary/60 dark:border-dark-primary/60">CGPA: 8.11</span>
               </div>
-              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Aug 2025 — Present</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Aug 2025 — Present</span>
             </div>
             <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
               <strong class="text-light-on-surface dark:text-dark-on-surface">Lovely Professional University</strong> · Phagwara
@@ -642,7 +558,7 @@
                     <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Basics of Leadership Management &amp; Theories</h4>
                     <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">UniAthena with Cambridge International Qualifications, UK</p>
                   </div>
-                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-0.5 rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface-variant dark:text-dark-on-surface-variant">18 Oct 2025</span>
+                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-0.5 rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-primary dark:text-dark-primary">18 Oct 2025</span>
                 </div>
               </div>
             </div>
@@ -663,44 +579,44 @@
                   <div>
                     <div class="flex flex-wrap items-center gap-gutter-sm">
                       <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">GeekVerse Hackathon</h4>
-                      <span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">Certificate of Achievement</span>
+                      <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-primary/45 dark:border-dark-primary/45 text-light-primary dark:text-dark-primary">Certificate of Achievement</span>
                     </div>
                     <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">GeeksforGeeks with LPU</p>
                   </div>
-                  <span class="shrink-0 font-mono text-label-sm text-light-primary dark:text-dark-primary">28 Apr 2026</span>
+                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-0.5 rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-primary dark:text-dark-primary">28 Apr 2026</span>
                 </div>
 
                 <div class="crystal-well p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex items-start justify-between gap-gutter-sm">
                   <div>
                     <div class="flex flex-wrap items-center gap-gutter-sm">
                       <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Build Storm 2025 AI Hackathon</h4>
-                      <span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Innovator Recognition</span>
+                      <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-primary/45 dark:border-dark-primary/45 text-light-primary dark:text-dark-primary">Certificate of Innovator Recognition</span>
                     </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Play2Unite with Qubicsquare Technologies · Certificate of Innovator Recognition</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Play2Unite with Qubicsquare Technologies</p>
                   </div>
-                  <span class="shrink-0 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">18–20 Sep 2025</span>
+                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-0.5 rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-primary dark:text-dark-primary">18–20 Sep 2025</span>
                 </div>
 
                 <div class="crystal-well p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex items-start justify-between gap-gutter-sm">
                   <div>
                     <div class="flex flex-wrap items-center gap-gutter-sm">
                       <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Build Storm 2025 — Artificial Intelligence Workshop</h4>
-                      <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface">Participation</span>
+                      <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-primary/45 dark:border-dark-primary/45 text-light-primary dark:text-dark-primary">Participation</span>
                     </div>
                     <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Lovely Professional University</p>
                   </div>
-                  <span class="shrink-0 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">18–20 Sep 2025</span>
+                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-0.5 rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-primary dark:text-dark-primary">18–20 Sep 2025</span>
                 </div>
 
                 <div class="crystal-well p-gutter-md rounded border border-light-outline-variant/55 dark:border-dark-outline-variant/55 flex items-start justify-between gap-gutter-sm">
                   <div>
                     <div class="flex flex-wrap items-center gap-gutter-sm">
                       <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Build Storm 2025 — Web Development Workshop</h4>
-                      <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface">Participation</span>
+                      <span class="crystal-pill font-label text-label-sm px-gutter-sm py-0.5 rounded-full border border-light-primary/45 dark:border-dark-primary/45 text-light-primary dark:text-dark-primary">Participation</span>
                     </div>
                     <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Lovely Professional University</p>
                   </div>
-                  <span class="shrink-0 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">18–20 Sep 2025</span>
+                  <span class="crystal-pill shrink-0 font-mono text-label-sm px-gutter-sm py-0.5 rounded border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-primary dark:text-dark-primary">18–20 Sep 2025</span>
                 </div>
               </div>
             </div>
@@ -712,11 +628,11 @@
       <!-- =================================================================== -->
       <!-- 6. CONTACT SECTION                                                  -->
       <!-- =================================================================== -->
-      <section id="contact" class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <section id="contact" class="section-viewport flex flex-col justify-center w-full max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-10 py-gutter-xl md:py-12 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 reveal-fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-gutter-sm">
-              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Get In Touch</span>
+              <span class="font-label text-label-lg md:text-title-md font-semibold text-light-primary dark:text-dark-primary uppercase tracking-wider">Get In Touch</span>
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
                 Let's build something extraordinary together.
               </h2>
@@ -766,17 +682,17 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
                   <label for="contact-name" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase tracking-wider">Your Name</label>
-                  <input id="contact-name" name="name" type="text" required placeholder="e.g. Alex Smith" class="crystal-well w-full px-gutter-md py-2.5 rounded text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors" />
+                  <input id="contact-name" name="name" type="text" required placeholder="e.g. Alex Smith" class="crystal-well w-full px-gutter-md py-3 rounded text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors" />
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <label for="contact-email" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase tracking-wider">Email Address</label>
-                  <input id="contact-email" name="email" type="email" required placeholder="you@example.com" class="crystal-well w-full px-gutter-md py-2.5 rounded text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors" />
+                  <input id="contact-email" name="email" type="email" required placeholder="you@example.com" class="crystal-well w-full px-gutter-md py-3 rounded text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors" />
                 </div>
               </div>
 
               <div class="flex flex-col gap-gutter-xs">
                 <label for="contact-scope" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase tracking-wider">Subject / Project Scope</label>
-                <select id="contact-scope" name="scope" class="crystal-well w-full px-gutter-md py-2.5 rounded text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors">
+                <select id="contact-scope" name="scope" class="crystal-well w-full px-gutter-md py-3 rounded text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors">
                   <option value="AI/ML Project Collaboration">AI/ML Project Collaboration</option>
                   <option value="Software Development Opportunity">Software Development Opportunity</option>
                   <option value="Hackathon Team / Networking">Hackathon Team / Networking</option>
@@ -797,12 +713,15 @@
               </div>
             </form>
 
-            <div id="contact-success-alert" role="status" aria-live="polite" class="hidden mt-gutter-md p-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary dark:border-dark-primary flex items-center justify-between gap-gutter-sm">
-              <div class="flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+            <div id="contact-success-alert" role="status" aria-live="polite" class="hidden mt-gutter-md p-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary dark:border-dark-primary flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
                 <span id="contact-success-text" class="font-body text-body-md">Email draft prepared for officialbyrohitkumar@gmail.com.</span>
               </div>
-              <button id="dismiss-alert-btn" type="button" aria-label="Dismiss notification" class="px-2 py-1 rounded hover:opacity-75 font-label text-label-lg">✕</button>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <a id="gmail-compose-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=officialbyrohitkumar@gmail.com" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-1 rounded-full border border-light-primary dark:border-dark-primary font-label text-label-sm hover:opacity-80 transition-opacity">Open in Gmail</a>
+                <button id="dismiss-alert-btn" type="button" aria-label="Dismiss notification" class="px-2 py-1 rounded hover:opacity-75 font-label text-label-lg">✕</button>
+              </div>
             </div>
           </div>
         </div>
@@ -813,7 +732,7 @@
     <!-- FOOTER                                                              -->
     <!-- =================================================================== -->
     <footer class="relative z-10 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/50 crystal-chrome">
-      <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+      <div class="w-full max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-10 py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
         <div class="flex flex-col text-center md:text-left">
           <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Rohit Kumar</span>
           <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">B.Tech CSE (AI &amp; ML) · Lovely Professional University</span>
@@ -826,54 +745,6 @@
         </div>
       </div>
     </footer>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- PROJECT LIVE DEMO MODAL                                                   -->
-  <!-- ========================================================================= -->
-  <div id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md sm:p-gutter-lg">
-    <div id="demo-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-md"></div>
-    <div class="relative z-10 w-full max-w-2xl rounded-xl crystal-modal border border-light-outline-variant/70 dark:border-dark-outline-variant/70 overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-between gap-gutter-md">
-        <div>
-          <span id="demo-modal-badge" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase"></span>
-          <h3 id="demo-modal-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"></h3>
-        </div>
-        <button id="demo-modal-close" type="button" aria-label="Close modal" class="crystal-pill w-9 h-9 rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/60 flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-        </button>
-      </div>
-
-      <div class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
-        <p id="demo-modal-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
-
-        <div id="demo-modal-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm"></div>
-
-        <div>
-          <h4 class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider mb-gutter-xs">System Architecture Stages</h4>
-          <ul id="demo-modal-pipeline" class="space-y-gutter-xs"></ul>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-gutter-xs">
-            <h4 class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Interactive Trace Sandbox</h4>
-            <button id="demo-modal-run" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
-              <span>Simulate Trace</span>
-            </button>
-          </div>
-          <div id="demo-modal-preview" class="p-gutter-md rounded bg-dark-surface/90 text-dark-on-surface border border-dark-outline-variant font-mono text-label-sm"></div>
-        </div>
-      </div>
-
-      <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-between">
-        <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Synced with Live Sandbox</span>
-        <a id="demo-modal-github" href="https://github.com/Officialbyrohit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
-          <span>View GitHub</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
-        </a>
-      </div>
-    </div>
   </div>
 
   <!-- ========================================================================= -->
